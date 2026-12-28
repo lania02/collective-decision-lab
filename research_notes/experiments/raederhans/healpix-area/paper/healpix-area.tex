@@ -1,0 +1,1161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.89in,headheight=14pt,
+  headsep=14pt,footskip=26pt,centering]{geometry}
+\definecolor{link}{RGB}{0,84,102}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={Sharp area errors for the four-corner approximation of HEALPix cells}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\urlstyle{same}
+\newcommand{\dref}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\sinc}{sinc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.7pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape Sharp area errors for the four-corner approximation of HEALPix cells}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sharp area errors for the four-corner\\[4pt]
+approximation of HEALPix cells\par}
+\end{center}
+\begin{abstract}
+Joining the four corners of a HEALPix cell by short great-circle arcs
+changes its area. We determine the maximum absolute relative change
+over the entire grid at every positive integer resolution $N$.
+For $N\ge2$ exactly the eight cells incident to a pole attain it.
+The error is an underestimate whose magnitude increases strictly to
+$1-2\sqrt2/\pi$. The coarsest grid has four equatorial maximizers.
+After the pole cells are removed, the maximizers move from the
+transition rings to the third rings at $N=22$. Exactly sixteen cells
+exceed one percent error if and only if $N\ge24$.
+We also obtain a two-term expansion of the mean absolute error,
+with leading term $\pi^2\log N/(108\sqrt3\,N^2)$, and the limiting
+constants for every positive absolute moment. The proof combines
+uniform spherical estimates with explicit small cases. The secondary
+rankings use a finite integer interval calculation.
+\end{abstract}
+
+\section{The area problem}
+A polygon routine that receives four corner coordinates may join them
+by geodesics. This changes the integration domain of a HEALPix cell,
+whose equal-area construction uses generally nongeodesic sides
+\cite{gorski,calabretta}. For example, the conservative regridding
+path in \texttt{cf-python} converts HEALPix data to a mesh with
+great-circle edges \cite{cf}. An area test isolates one geometric effect
+of this conversion. The accuracy of a remapped field also depends on
+overlaps, weights and the field itself \cite{chen}.
+
+Work on the unit sphere with $N=N_{\rm side}$ a positive integer in
+the RING construction \cite{ring}. This includes every hierarchical
+resolution $N=2^m$. Each of the $12N^2$ cells has area
+$A=\pi/(3N^2)$. Join its four exact corners in cyclic order by the
+shorter great-circle arcs and let $G_i$ be the area of the smaller
+region they bound. Define
+\begin{equation}\label{eq:errors}
+ e_i=\frac{G_i}{A}-1,\qquad E_N=\max_i |e_i|,\qquad
+ M_a(N)=\frac{1}{12N^2}\sum_i |e_i|^a\quad(a>0).
+\end{equation}
+These ratios are independent of sphere radius. We study exact spherical
+areas. Numerical quadrature may introduce a further error.
+
+\subsection{Prior observations and scope}
+The UXarray examples \cite{ux} record a maximum area discrepancy near
+ten percent even on fine grids. The public Astro-CS-Database notes
+\cite{astro} give the limiting area ratio $2\sqrt2/\pi$ for a cell
+incident to a pole, the corresponding leading solid-angle deficit,
+and a count of sixteen cells with absolute relative error above one
+percent on the finer levels examined. Their third audit script checks
+the count at $N=32,64,128,256$ \cite{scan}. A separate calculation
+extends the single-cell comparison to $N=8192$ \cite{drizzle}.
+We take these observations as our starting point. A limit for a
+specified cell gives only a lower bound for the limiting worst error.
+It leaves open whether a competitor whose ring number grows with $N$
+can overtake that cell.
+
+Swanson et al.\ \cite{swanson} fit circles through edge endpoints and
+midpoints. The DGGS code \cite{dggs} measures straight-sided polygons
+in a local equal-area projection. We bound the difference between
+projected chord area and geodesic area for a polar projection.
+Spherical cap discrepancy \cite{discrepancy} concerns point counts.
+
+\subsection{Main results}
+A \emph{pole cell} has one corner at a pole. There are four per
+hemisphere. For later use write $\sinc t=\sin(t)/t$ with $\sinc0=1$.
+
+\begin{theorem}\label{thm:max}
+At $N=1$ precisely the four equatorial cells maximize $|e_i|$.
+They have positive error and
+\[
+ E_1=\frac{12}{\pi}\arctan\frac{2}{3+\sqrt{10}}-1.
+\]
+For every $N\ge2$ precisely the eight pole cells maximize $|e_i|$.
+Their error is negative. With $q=1/(6N^2)$,
+\begin{equation}\label{eq:max}
+ E_N=1-\frac{12N^2}{\pi}\arctan
+      \frac{\sqrt2\,q}{\sqrt{(1-q)(1-4q)}+\sqrt2\,q}.
+\end{equation}
+The sequence is strictly increasing for $N\ge2$ and
+\begin{equation}\label{eq:asympt}
+ E_N=1-\frac{2\sqrt2}{\pi}
+        -\frac{5\sqrt2-4}{6\pi N^2}+O(N^{-4}).
+\end{equation}
+\end{theorem}
+
+To see where the limiting constant comes from, scale the north polar
+Lambert equal-area projection by the reciprocal of the first ring
+radius. The four vertices of a pole cell in one quadrant are
+$(0,0),(1,0),(\sqrt2,\sqrt2),(0,1)$. The straight-sided quadrilateral
+has area $\sqrt2$ in these units, whereas the true cell has area
+$\pi/2$. The proof below controls the curvature correction uniformly.
+Figure~\ref{fig:cap} shows the competing cells.
+
+\begin{figure}[!b]
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(426,169)
+\def\capgrid{%
+.7 w
+1 1 1 RG
+1 j
+0 .403922 .435294 rg
+n 0 0 m 15.8 0 l 22.34457 22.34457 l 0 15.8 l h
+B*
+.85098 .898039 .917647 rg
+n 15.8 0 m 31.6 0 l 41.0496 23.7 l 22.34457 22.34457 l h
+B*
+.85098 .898039 .917647 rg
+n 0 15.8 m 22.34457 22.34457 l 23.7 41.0496 l 0 31.6 l h
+B*
+.219608 .341176 .615686 rg
+n 31.6 0 m 47.4 0 l 58.38919 24.18559 l 41.0496 23.7 l h
+B*
+.717647 .286275 .137255 rg
+n 22.34457 22.34457 m 41.0496 23.7 l 44.68915 44.68915 l 23.7 41.0496 l h
+B*
+.219608 .341176 .615686 rg
+n 0 31.6 m 23.7 41.0496 l 24.18559 58.38919 l 0 47.4 l h
+B*
+.85098 .898039 .917647 rg
+n 47.4 0 m 63.2 0 l 75.13346 24.41234 l 58.38919 24.18559 l h
+B*
+.85098 .898039 .917647 rg
+n 41.0496 23.7 m 58.38919 24.18559 l 63.91234 46.43503 l 44.68915 44.68915 l h
+B*
+.85098 .898039 .917647 rg
+n 23.7 41.0496 m 44.68915 44.68915 l 46.43503 63.91234 l 24.18559 58.38919 l h
+B*
+.85098 .898039 .917647 rg
+n 0 47.4 m 24.18559 58.38919 l 24.41234 75.13346 l 0 63.2 l h
+B*
+}
+\put(81,78){\pdfliteral{q \capgrid\space 0 1 -1 0 0 0 cm \capgrid\space
+0 1 -1 0 0 0 cm \capgrid\space 0 1 -1 0 0 0 cm \capgrid\space Q}}
+\put(0,0){\pdfliteral{q
+.45 w
+.803922 .858824 .882353 RG
+n 207 17 m 410 17 l S
+.803922 .858824 .882353 RG
+n 207 42.6 m 410 42.6 l S
+.803922 .858824 .882353 RG
+n 207 68.2 m 410 68.2 l S
+.803922 .858824 .882353 RG
+n 207 93.8 m 410 93.8 l S
+.803922 .858824 .882353 RG
+n 207 119.4 m 410 119.4 l S
+.803922 .858824 .882353 RG
+n 207 145 m 410 145 l S
+1.45 w
+[] 0 d
+0 .403922 .435294 RG
+0 .403922 .435294 rg
+n
+207 88.7622 m 236 131.3505 l
+236 131.3505 m 265 141.3237 l
+265 141.3237 m 294 143.7797 l
+294 143.7797 m 323 144.3914 l
+323 144.3914 m 352 144.5442 l
+352 144.5442 m 381 144.5824 l
+381 144.5824 m 410 144.5919 l
+S
+[] 0 d
+n
+208.85 88.7622 m
+208.85 89.78393 208.0217 90.6122 207 90.6122 c
+205.9783 90.6122 205.15 89.78393 205.15 88.7622 c
+205.15 87.74048 205.9783 86.9122 207 86.9122 c
+208.0217 86.9122 208.85 87.74048 208.85 88.7622 c
+f*
+n
+237.85 131.3505 m
+237.85 132.3722 237.0217 133.2005 236 133.2005 c
+234.9783 133.2005 234.15 132.3722 234.15 131.3505 c
+234.15 130.3288 234.9783 129.5005 236 129.5005 c
+237.0217 129.5005 237.85 130.3288 237.85 131.3505 c
+f*
+n
+266.85 141.3237 m
+266.85 142.3455 266.0217 143.1737 265 143.1737 c
+263.9783 143.1737 263.15 142.3455 263.15 141.3237 c
+263.15 140.302 263.9783 139.4737 265 139.4737 c
+266.0217 139.4737 266.85 140.302 266.85 141.3237 c
+f*
+n
+295.85 143.7797 m
+295.85 144.8014 295.0217 145.6297 294 145.6297 c
+292.9783 145.6297 292.15 144.8014 292.15 143.7797 c
+292.15 142.758 292.9783 141.9297 294 141.9297 c
+295.0217 141.9297 295.85 142.758 295.85 143.7797 c
+f*
+n
+324.85 144.3914 m
+324.85 145.4131 324.0217 146.2414 323 146.2414 c
+321.9783 146.2414 321.15 145.4131 321.15 144.3914 c
+321.15 143.3697 321.9783 142.5414 323 142.5414 c
+324.0217 142.5414 324.85 143.3697 324.85 144.3914 c
+f*
+n
+353.85 144.5442 m
+353.85 145.5659 353.0217 146.3942 352 146.3942 c
+350.9783 146.3942 350.15 145.5659 350.15 144.5442 c
+350.15 143.5225 350.9783 142.6942 352 142.6942 c
+353.0217 142.6942 353.85 143.5225 353.85 144.5442 c
+f*
+n
+382.85 144.5824 m
+382.85 145.6041 382.0217 146.4324 381 146.4324 c
+379.9783 146.4324 379.15 145.6041 379.15 144.5824 c
+379.15 143.5607 379.9783 142.7324 381 142.7324 c
+382.0217 142.7324 382.85 143.5607 382.85 144.5824 c
+f*
+n
+411.85 144.5919 m
+411.85 145.6137 411.0217 146.4419 410 146.4419 c
+408.9783 146.4419 408.15 145.6137 408.15 144.5919 c
+408.15 143.5702 408.9783 142.7419 410 142.7419 c
+411.0217 142.7419 411.85 143.5702 411.85 144.5919 c
+f*
+1.45 w
+[4 1.7] 0 d
+.717647 .286275 .137255 RG
+.717647 .286275 .137255 rg
+n
+207 83.56647 m 236 75.1321 l
+236 75.1321 m 265 51.39664 l
+265 51.39664 m 294 35.55273 l
+294 35.55273 m 323 31.34215 l
+323 31.34215 m 352 31.51427 l
+352 31.51427 m 381 31.55728 l
+381 31.55728 m 410 31.56803 l
+S
+[] 0 d
+n 205.15 81.71647 3.7 3.7 re f*
+n 234.15 73.2821 3.7 3.7 re f*
+n 263.15 49.54664 3.7 3.7 re f*
+n 292.15 33.70273 3.7 3.7 re f*
+n 321.15 29.49215 3.7 3.7 re f*
+n 350.15 29.66427 3.7 3.7 re f*
+n 379.15 29.70728 3.7 3.7 re f*
+n 408.15 29.71803 3.7 3.7 re f*
+1.45 w
+[1 1.1] 0 d
+.219608 .341176 .615686 RG
+.219608 .341176 .615686 rg
+n
+207 83.56647 m 236 39.43173 l
+236 39.43173 m 265 27.65941 l
+265 27.65941 m 294 24.83105 l
+294 24.83105 m 323 24.12872 l
+323 24.12872 m 352 23.9534 l
+352 23.9534 m 381 23.90959 l
+381 23.90959 m 410 23.89864 l
+S
+[] 0 d
+Q}}
+\put(201,17.0){\makebox(0,0)[r]{\scriptsize 0\%}}
+\put(201,42.6){\makebox(0,0)[r]{\scriptsize 2\%}}
+\put(201,68.2){\makebox(0,0)[r]{\scriptsize 4\%}}
+\put(201,93.8){\makebox(0,0)[r]{\scriptsize 6\%}}
+\put(201,119.4){\makebox(0,0)[r]{\scriptsize 8\%}}
+\put(201,145.0){\makebox(0,0)[r]{\scriptsize 10\%}}
+\put(207,7){\makebox(0,0)[]{\scriptsize $2$}}
+\put(236,7){\makebox(0,0)[]{\scriptsize $4$}}
+\put(265,7){\makebox(0,0)[]{\scriptsize $8$}}
+\put(294,7){\makebox(0,0)[]{\scriptsize $16$}}
+\put(323,7){\makebox(0,0)[]{\scriptsize $32$}}
+\put(352,7){\makebox(0,0)[]{\scriptsize $64$}}
+\put(381,7){\makebox(0,0)[]{\scriptsize $128$}}
+\put(410,7){\makebox(0,0)[]{\scriptsize $256$}}
+\put(423,7){\makebox(0,0)[]{\scriptsize $N$}}
+\put(81,161){\makebox(0,0)[]{\scriptsize \textbf{(a)}\quad Limiting cap}}
+\put(308,161){\makebox(0,0)[]{\scriptsize \textbf{(b)}\quad Relative area errors}}
+\end{picture}
+\caption{(a) The first four rings in the limiting polar plane. The pole
+cells are teal. In each quadrant of ring three, the middle cell is
+orange and its two neighbors are blue. (b) The global maximum of
+$|e|$ (solid), the maximum of $|e|$ after removing pole cells (dashed),
+and the maximum of $e$ (dotted). Each connected point represents one
+dyadic resolution. The colors in (a) locate the three extrema in (b)
+for $N\ge22$.}
+\label{fig:cap}
+\end{figure}
+
+Number the rings from north to south by $1,\ldots,4N-1$. We specify
+only representatives in the north, including the equator. A ring
+$r\le N$ has $r$ cells in each quadrant, labeled $j=0,\ldots,r-1$
+in increasing longitude. The middle positions are those minimizing
+$|2j-r+1|$. A representative includes all quarter-turns, longitudinal
+reflections and equatorial reflections.
+
+\begin{theorem}\label{thm:secondary}
+Table~\ref{tab:secondary} gives all maximizers for the signed error
+and for the absolute error after removing pole cells. For $N\ge2$
+the latter is the second distinct absolute error.
+Exactly sixteen cells have $|e_i|>1/100$ if and only if $N\ge24$.
+They are the pole cells and the middle cells of ring three in each
+quadrant of each hemisphere. All sixteen have negative error.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Maximizers up to the stated symmetries. An entire ring includes
+all its longitudes.}\label{tab:secondary}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Quantity & Resolution & Northern representatives\\
+\midrule
+$\max_i e_i$ & $1\le N\le3$ & Entire ring $N+1$\\
+& $N\ge4$ & Ring $3$, positions $0,2$\\
+\midrule
+$\max_{i\text{ off poles}}|e_i|$ & $1\le N\le2$ & Entire ring $N+1$\\
+& $3\le N\le21$ & Ring $N$, middle position(s)\\
+& $N\ge22$ & Ring $3$, position $1$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The maximum approaches $9.96837\%$, while the mean absolute error
+vanishes. In Sections~\ref{sec:mean} and \ref{sec:powers} we show that
+\[
+ M_1(N)=\frac{\pi^2}{108\sqrt3}\frac{\log N}{N^2}
+       +\frac{C}{12N^2}+O(N^{-3}),\qquad
+ \sqrt{M_2(N)}\sim\frac{\rho}{N}.
+\]
+Here $C$ is about $3.959$ and $\rho$ is about $0.08334$.
+The logarithm arises because an intermediate polar ring has order
+$r$ cells, each with error of order at most $r^{-2}$, with a nonzero
+mean absolute leading coefficient. We make this argument uniform
+throughout the caps, including cells whose signed errors change sign.
+
+\section{The four corners and their spherical area}\label{sec:geo}
+Use longitude $\phi$ and height $z=\cos\theta$, where $\theta$ is
+colatitude. The area element is $d\phi\,dz$.
+Put $h=1/N$, $a=\pi h/4$, $b=2h/3$, so $A=2ab$. Write
+\begin{equation}\label{eq:levels}
+ z_m=\begin{cases}
+ 1-m^2/(3N^2),&0\le m\le N,\\
+ (2N-m)b,&N\le m\le3N,\\
+ -z_{4N-m},&3N\le m\le4N.
+ \end{cases}
+\end{equation}
+For a cell in ring $r\le2N$ call the upper, left, lower and right
+vertices $U,L,B,R$ in cyclic order. Their heights are
+$z_{r-1},z_r,z_{r+1},z_r$. Translate the midpoint longitude of $L,R$
+to zero. For $r\le N$ set
+\[
+ \alpha=\frac{\pi}{4r},\qquad u=(2j-r+1)\alpha .
+\]
+In the open north cap, $r<N$, the longitudes are
+\begin{equation}\label{eq:corners}
+ \phi_L=-\alpha,\quad\phi_R=\alpha,\quad
+ \phi_U=\frac{u}{r-1},\quad \phi_B=-\frac{u}{r+1}.
+\end{equation}
+At $r=1$ choose $\phi_U=0$ at the pole.
+For the transition ring $r=N$ replace only $\phi_B$ by zero.
+For $N<r\le2N$ use $\phi_L=-a$, $\phi_R=a$, $\phi_U=\phi_B=0$.
+
+For completeness, in the first polar quadrant the two families of
+projected grid lines have constant $2m\phi/\pi$ or
+$m-2m\phi/\pi$ at level $m$ \cite{gorski,calabretta}.
+Before translation the longitudes in units of $\pi/2$ at $L,R$
+are $j/r,(j+1)/r$. The adjacent intersections have longitudes
+$j/(r-1),(j+1)/(r+1)$ at $U,B$, which gives \eqref{eq:corners}.
+The belt lines in $(\phi,z)$ have slopes $\pm b/a$, explaining the
+change of the lower vertex at $r=N$. Rotations account for the
+staggering of successive equatorial rings. The multiplicity check is
+$8\sum_{r=1}^N r+4N(2N-1)=12N^2$.
+
+\subsection{Choice of region}
+All four vertices lie in a common open hemisphere, and $U,B$ are on
+opposite sides of the great circle through $L,R$. We verify these
+facts to fix the branches used in the area computations.
+A gnomonic projection on such a hemisphere maps shorter great-circle
+arcs to segments.
+
+For $r<N$ the north polar gnomonic radius is
+$P_m=\tan(2\arcsin(m/(\sqrt6N)))$. The ratio $P_m/m$ is nondecreasing
+for $1\le m\le N$ by convexity. The line $LR$ has first coordinate
+$P_r\cos\alpha$. The first coordinate of $U$ is at most
+$P_{r-1}\le(1-1/r)P_r<P_r\cos\alpha$ by
+$\cos\alpha\ge1-\alpha^2/2$. The lower vertex has larger radius
+than $P_r$ and $|\phi_B|\le\alpha$, so lies across the line.
+
+For $r\ge N$, $N\ge2$, project from the equatorial direction of
+longitude zero. The coordinates are $(\tan\phi,w(z)\sec\phi)$,
+$w(z)=z/\sqrt{1-z^2}$. At the middle height $0\le w(z_r)<1$
+and $\sec a-1\le a^2<h/2$. The increase in height to $U$ is at
+least $b-h^2/3\ge h/2$, and $w'\ge1$. Thus $U$ lies above the
+line of ordinate $w(z_r)\sec a$ and $B$ lies below it.
+For $N=1$ the equatorial cell is symmetric across $LR$ in the same
+projection. In a pole cell all vertices have positive dot product
+with $U+B$. Writing $L=(x,-y,z)$, $R=(x,y,z)$ gives
+$L\times R=2y(-z,0,x)$, with opposite signs against $U$ and $B$.
+Consequently the two triangles cut off by $LR$ have disjoint
+interiors and the quadrilateral is simple in every case.
+
+\subsection{Edge contributions}
+For an edge of longitude span $d\in[0,\pi/2]$ set
+$x=\sin(\theta_1/2)$, $y=\sin(\theta_2/2)$. Its endpoints and the
+north pole form a triangle of area
+\begin{equation}\label{eq:wedge}
+ T=2\arctan(W/D),\quad W=xy\sin d,\quad
+ D=\sqrt{(1-x^2)(1-y^2)}+xy\cos d .
+\end{equation}
+This follows by substituting the three unit vectors in the solid-angle
+formula of Van Oosterom and Strackee \cite{vos}. All relevant $D$ are
+positive. The formula extends to zero area at a polar endpoint.
+In the order $U,L,B,R$, longitude increases along the two lower
+edges and decreases along the two upper edges. Hence $G$ is the sum
+of the two lower $T$'s minus the sum of the two upper ones.
+One can see the signs directly by integrating the area primitive
+$(1-z)d\phi=(X\,dY-Y\,dX)/(1+Z)$, with $(X,Y,Z)$ the Cartesian
+unit vector. This form is smooth away from the south pole, which the
+regions in question avoid, and vanishes along meridians.
+
+For use near the belt put $M=(z_1+z_2)/2$. We also have
+\begin{equation}\label{eq:J}
+ T=d-J(R,d),\qquad J(R,d)=2\arctan(R\tan(d/2)),\qquad
+ R=M\sec^2((\theta_1-\theta_2)/2).
+\end{equation}
+Here $R$ is an edge parameter, distinguished from the right vertex
+by context. Indeed, putting $c_0=\sqrt{(1-x^2)(1-y^2)}$ gives
+$R=(c_0-xy)/(c_0+xy)\in[-1,1]$. Rotating $D+iW$ by $-d/2$
+leaves real part $(c_0+xy)\cos(d/2)>0$, so the argument gives
+\eqref{eq:J} without a branch change. The upper and lower spans
+have equal sums. Thus $G$ is the upper sum of $J$ minus the lower sum.
+
+\emph{Signed area check.} Split the cells of ring $2N$ along $LR$.
+Sum $(1-z)d\phi$ around the northern cells and the northern halves
+of the split cells. All shared arcs cancel, leaving a single traversal
+of the equator in increasing longitude. The integral is $2\pi$.
+Reflection gives $\sum_i G_i=4\pi$, hence $\sum_i e_i=0$ exactly.
+
+\section{Excluding all competitors to the pole cells}\label{sec:proofmax}
+\subsection{Pole cells and monotonicity}
+For $N=1$ the areas of a pole cell and an equatorial cell are
+\[
+ G_P=4\arctan\frac1{1+\sqrt{10}},\qquad
+ G_Q=4\arctan\frac2{3+\sqrt{10}} .
+\]
+The first expression follows from \eqref{eq:wedge} with endpoint
+heights $2/3,0$ and span $\pi/4$, the second by splitting along $LR$ using \eqref{eq:diagonal}.
+Arctangent addition gives $2G_P+G_Q=\pi$. Since
+$1/(1+\sqrt{10})<2-\sqrt3=\tan(\pi/12)$, the equatorial excess is
+twice the magnitude of the polar deficit.
+
+For $N\ge2$, in a pole cell the two upper contributions vanish,
+and the two lower ones have $x=\sqrt q$, $y=2\sqrt q$ and $d=\pi/4$.
+Put
+\[
+ g=\sqrt{1-5q+4q^2},\qquad
+ F_0(q)=\arctan\frac{\sqrt2\,q}{g+\sqrt2\,q}.
+\]
+Then $G_P/A=2F_0(q)/(\pi q)$. For $0<q\le1/24$ differentiation gives
+\[
+ F_0'(q)=\sqrt2\,\frac{1-5q/2}{g}
+             \frac{1}{g^2+2\sqrt2\,qg+4q^2}.
+\]
+The square of the first fraction is $1+9q^2/(4g^2)$ and is strictly
+increasing. The denominator of the second has derivative at most
+$-5+16q+2\sqrt2<0$. Hence $F_0(q)/q$ is strictly increasing in $q$
+by $F_0(0)=0$. The area ratio decreases strictly with $N$.
+Expansion at zero gives
+$F_0(q)=\sqrt2\,q+(5\sqrt2/2-2)q^2+O(q^3)$.
+For $N\ge4$, using $g\ge1-3q$ and $\arctan x\le x$ for $x\ge0$ gives
+\begin{equation}\label{eq:polesep}
+ G_P/A\le\frac{2\sqrt2/\pi}{1-(3-\sqrt2)/96}<0.92.
+\end{equation}
+We next show that every other cell has $|e|<0.07$ for these $N$.
+
+\subsection{An estimate uniform in the polar ring}
+In this subsection $2\le r<N$. Replace each $T$ in \eqref{eq:wedge}
+by $2W$. This is the area of the corresponding straight triangle in the
+north polar Lambert equal-area projection, since the projected radius
+at level $m$ is $2m\sqrt q$. Call the resulting quadrilateral area,
+divided by $A$, $L_{rj}$. Adding the two sines in each pair gives
+\begin{equation}\label{eq:L}
+ L_{rj}=\frac{\sinc\alpha}{2}
+ \left[(r+1)\cos\frac{u}{r+1}-(r-1)\cos\frac{u}{r-1}\right].
+\end{equation}
+
+\begin{lemma}\label{lem:bound}
+For all these cells,
+\begin{align}
+ -\frac{r-1}{6N^2-2}&\le G/A-L_{rj}\le\frac{r+1}{6N^2-2},
+       \label{eq:capbound}\\
+ -\frac{\pi^2}{96r^2}&\le L_{rj}-1\le
+ \frac{\pi^2(r-2)}{48r^2(r+1)}.\label{eq:profilebound}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Cauchy--Schwarz gives $D^2+W^2\le1$. Therefore
+$W\le\arcsin W\le\arctan(W/D)\le W/D$.
+An edge joins levels $r$ and $m=r\pm1$. The half-colatitudes differ by
+at most $1/(\sqrt5 N)$ by differentiating $\arcsin(m/(\sqrt6N))$.
+The longitude span satisfies $d\le\pi/(2\max(r,m))$. Indeed the
+upper spans are bounded by $2\alpha$ and the lower ones by
+$\alpha+|u|/(r+1)\le\pi/(2(r+1))$. It follows that
+\[
+ 1-D=1-\cos((\theta_1-\theta_2)/2)+xy(1-\cos d)
+ \le\frac{1/10+\pi^2/48}{N^2}<\frac1{3N^2}.
+\]
+Consequently $0\le T-2W\le2W/(3N^2-1)$. The sum of $2W/A$ over
+the lower pair is at most $(r+1)/2$, since their spans sum to
+$\pi/(2r)$ and $\sin d\le d$. The upper pair similarly gives at most
+$(r-1)/2$. Subtracting the two nonnegative corrections proves
+\eqref{eq:capbound}.
+
+To estimate \eqref{eq:L}, apply the fundamental theorem of calculus
+to $f_0(v)=v\cos(u/v)$ on $[r-1,r+1]$. For $w=u/v$, $|w|\le\alpha$
+and $f_0'(v)=\cos w+w\sin w=1+\int_0^{|w|}t\cos t\,dt$.
+Average the bounds obtained from $1-t^2/2\le\cos t\le1$ to get
+\begin{equation}\label{eq:squeeze}
+ 1+\frac{u^2}{2(r^2-1)}-\frac{\alpha^4}{8}
+ \le\frac{L_{rj}}{\sinc\alpha}
+ \le1+\frac{u^2}{2(r^2-1)},\qquad L_{rj}\ge\sinc\alpha .
+\end{equation}
+The last inequality gives the lower bound in \eqref{eq:profilebound}.
+For the upper bound use $|u|\le(r-1)\alpha$ and multiply
+$1-\alpha^2/6+\alpha^4/120$ by $1+d_0\alpha^2$ with
+$d_0=(r-1)/(2(r+1))\ge1/6$. The terms of degree four and six sum
+to a nonpositive quantity. The remaining quadratic gives the claim.
+\end{proof}
+
+For $r=2$ the upper bound in \eqref{eq:profilebound} is zero, and
+for $r\ge3$ it is at most $\pi^2/(48\cdot9)$. Thus for $N\ge4$
+\begin{equation}\label{eq:coarse}
+ |G/A-1|\le\pi^2/384+N/(6N^2-2)<10/384+4/94<0.07 .
+\end{equation}
+The coarse separation is useful because it does not depend on the
+sharper ranking estimates in Section~\ref{sec:extra}.
+
+\subsection{The transition rings and the belt}
+Assume $N\ge4$. On all the edges in question,
+$|\theta_1-\theta_2|\le 2h/\sqrt5$. In the belt this follows from
+$|z_1-z_2|=b$ with $|z_i|\le2/3$. The upper transition edges use
+the polar derivative estimate just proved.
+
+For $R\ge0$ the concavity of the arctangent on the positive half-line
+gives $J(R,d)\ge Rd\ge Md$. For negative $R$ use oddness.
+To bound the correction use
+$\tan t/t\le1+t^2/(3\cos^2t)$ for $0<t<\pi/2$, obtained by integrating
+$\tan^2 v\le v^2/\cos^2 t$ from $0$ to $t$.
+For $0\le d\le ma$, $m=1,2$, let $c_m=m^2\pi^2/64$.
+Using $\cos^2 t\ge1-t^2$ for both half angles gives
+\begin{equation}\label{eq:edgeerr}
+ |J(R,d)-Md|
+ \le |M|d h^2\frac{1/5+c_m/[3(1-c_m h^2)]}{1-h^2/5}
+ \le |M|d h^2
+ \begin{cases}0.26,&m=1,\\0.44,&m=2.\end{cases}
+\end{equation}
+The rational bounds follow by setting $h=1/4$ and $\pi^2<10$.
+
+\paragraph{Open belt.}
+The two means are $M_\pm=z_r\pm b/2$ and the spans are all $a$.
+The terms $Md$ alone give the exact area $2ab$. If $z_r\ge b$,
+both corrections are nonnegative, so the difference is bounded by the
+larger one. If $z_r=0$, the sum of the magnitudes of the means is $b$.
+In both cases the effective coefficient is at most $2/3$. Therefore
+\begin{equation}\label{eq:beltbound}
+ |G/A-1|\le 0.26 h\le0.065 .
+\end{equation}
+
+\paragraph{Transition.}
+The means are $M_T=2/3+b/2-h^2/6$ and $M_B=2/3-b/2$. The spans
+are $a\pm u/(N-1)$ above and $a$ below. The linear terms give
+$(M_T-M_B)/b=1-h/4$ as the area ratio. Dropping the nonnegative
+lower correction and using $M_T\le3/4$ gives
+\[
+ G/A\le1-h/4+0.44 h^2 M_T/b\le1+0.245h .
+\]
+A useful lower bound retains cancellation. The half-colatitude gaps are
+\begin{equation}\label{eq:halfgaps}
+ s_T=\int_0^h\frac{dt}{\sqrt{6-(1-t)^2}},\qquad
+ s_B=\int_0^h\frac{dt}{\sqrt{9-4(1-t)^2}} .
+\end{equation}
+The squared denominators differ by $3[1-(1-t)^2]\ge0$, so
+$s_T\ge s_B$ and $s_T\ge h/\sqrt6$.
+Since $M_B>0$,
+\[
+ R_T-R_B\ge (M_T-M_B)\sec^2s_T
+ \ge(M_T-M_B)(1+h^2/6).
+\]
+For $0\le R\le1$, $\partial_d J=R/[1-(1-R^2)\sin^2(d/2)]$ is
+nondecreasing in $d$ on the relevant interval, and
+$\partial_R J(R,a)\ge\sin a$. Averaging the upper spans by convexity
+and then integrating in $R$ yields
+\[
+ G\ge2[J(R_T,a)-J(R_B,a)]\ge2\sin a\,(R_T-R_B).
+\]
+Now $(1+h^2/6)\sinc a\ge(1+h^2/6)(1-\pi^2h^2/96)\ge1$.
+We have proved
+\begin{equation}\label{eq:transitionbound}
+ 1-h/4\le G/A\le1+0.245h .
+\end{equation}
+Together, \eqref{eq:polesep}, \eqref{eq:coarse}, \eqref{eq:beltbound}
+and \eqref{eq:transitionbound} prove the strict separation for $N\ge4$.
+
+\subsection{Eleven small cases}\label{sec:small}
+For the two remaining resolutions one can dispense with any external
+code. Write $L=(x,-y,z)$, $R=(x,y,z)$, where $z=z_r$,
+$x=\sqrt{1-z^2}\cos\alpha$ and $y=\sqrt{1-z^2}\sin\alpha$, with
+$\alpha=a$ in the belt. For a third vertex of height $w$ and first
+coordinate $v=\sqrt{1-w^2}\cos\phi$, the triangle on $LR$ has area
+\begin{equation}\label{eq:diagonal}
+ 2\arctan\frac{\pm y(xw-zv)}{1-y^2+xv+zw}.
+\end{equation}
+Use the plus sign at $U$ and the minus sign at $B$.
+This follows by dividing both determinant and denominator in the
+solid-angle formula \cite{vos} by two. The signs follow from
+Section~\ref{sec:geo}. The following open intervals enclose $1000e$.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$N$ & $(r,j)$ in order & Intervals in the same order\\
+\midrule
+2 & $(1,0),(2,0),(3,0),(4,0)$ &
+ $(-57,-56),(-46,-45),(52,53),(42,43)$\\
+3 & $(1,0),(2,0),(3,0),(3,1)$ &
+ $(-82,-81),(20,21),(-35,-34),(-59,-58)$\\
+  & $(4,0),(5,0),(6,0)$ & $(26,27),(19,20),(18,19)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $j=0$ denotes an entire belt ring. To reproduce the bounds,
+take $3.1415926<\pi<3.1415927$. The only nonzero angles needed
+are $\pi/m$ for $m=4,8,12,24$. Obtain the cosines by positive
+half-angle formulas from $0$ and $1/2$, and the sines by
+$\sqrt{1-\cos^2\alpha}$. Enclose each radical outwards to seven
+decimal places and perform other operations on rational intervals.
+Both arctangent arguments lie in $(0,1/10)$. With
+$P(x)=x-x^3/3+x^5/5$ use $P(x)-x^7/7<\arctan x<P(x)$.
+For instance at $N=2$, $r=3$ the bounds give
+$52.004<1000e<52.006$. Thus in both small grids the pole deficit
+strictly dominates all other errors. This finishes the proof of
+Theorem~\ref{thm:max}, including the signs required for
+\eqref{eq:max} and \eqref{eq:asympt}.
+
+\section{The next extrema and the one-percent threshold}\label{sec:extra}
+\subsection{Analytic comparison for \texorpdfstring{$N\ge64$}{N at least 64}}
+The profile \eqref{eq:L} increases strictly in $|u|$ on its range.
+Indeed the derivative of the bracket for $|u|>0$ is
+$\sin(|u|/(r-1))-\sin(|u|/(r+1))>0$.
+For $r=2$, $|u|=\alpha$ and \eqref{eq:squeeze} gives
+$1-(1/36+1/8)\alpha^4\le L_{2j}\le1$.
+The remaining comparisons use these strict enclosures for fixed rings.
+\[
+\begin{aligned}
+ |L_{2j}-1|&<0.004,& 0.01138&<1-L_{31}<0.01139,\\
+ 0.00538&<L_{30}-1<0.00539,&0.00500&<L_{40}-1<0.00501.
+\end{aligned}
+\]
+For the last three comparisons substitute \eqref{eq:L}, bounding
+sines and cosines by successive alternating partial sums, as in the
+integer verification below. The upper bound in
+\eqref{eq:profilebound} decreases for $r\ge4$, since its derivative
+has the sign of $-2r^2+5r+4$.
+
+Let $D_N=6N^2-2$. The middle cell of ring three has deficit at least
+$0.01138-4/D_N>0.0112$. Its two neighbors have positive errors between
+$0.00538-2/D_N>0.00529$ and $0.00539+4/D_N<0.00556$.
+For comparison,
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Ring two has absolute error below $0.004+3/D_N$.
+The positive error on ring four is below $0.00501+5/D_N<0.00522$.
+\item On rings $5$ through $9$ the positive error is at most
+$\pi^2/2400+10/D_N<0.00453$. On $10\le r<N$ it is at most
+$\pi^2/6600+N/D_N<0.00411$.
+\item Every open cap ring $r\ge4$ has deficit at most
+$\pi^2/1536+N/D_N<0.0091$. The transition rings and the belt
+have absolute error at most $0.26/64<0.00407$.
+\end{itemize}
+These inequalities follow by applying \eqref{eq:capbound} with the
+appropriate endpoint. They isolate the claimed winners and exclude
+all but the stated sixteen cells from the threshold count.
+In particular, the largest positive error and the second distinct
+absolute error tend, respectively, to
+\[
+ \sinc(\pi/12)\bigl(2\cos(\pi/24)-\cos(\pi/12)\bigr)-1
+ \quad\text{and}\quad 1-\sinc(\pi/12).
+\]
+
+\subsection{Finite interval proof for \texorpdfstring{$1\le N\le63$}{N from 1 to 63}}\label{sec:finite}
+The supplementary program \texttt{verify.py} evaluates
+\eqref{eq:diagonal} by integer interval arithmetic. We specify the
+calculation so that it can be implemented independently.
+For each $N$ and $1\le r\le N$, use
+$0\le j\le\lfloor(r-1)/2\rfloor$. A class has size $16$ except that
+$2j=r-1$ gives size $8$. For $N<r\le2N$ use one representative
+per ring with size $8N$, or $4N$ on the equator. Sum the
+multiplicities at each $N$ and require $12N^2$.
+
+The interval endpoints are integers divided by $10^{28}$.
+Each product and reciprocal is rounded outwards. Square roots use
+integer square roots with the upper endpoint increased by one unit.
+Construct $\pi$ from $16\arctan(1/5)-4\arctan(1/239)$.
+For each sine, cosine or arctangent, enclose two successive alternating
+partial sums and take their interval hull. The arguments are checked
+to be in $[0,1]$ for the trigonometric series and $[0,1/2]$ for
+arctangent. Each denominator in \eqref{eq:diagonal} must have positive
+lower endpoint. Truncation can enlarge the intervals but cannot
+exclude the exact values.
+
+For each ranking, select the largest lower endpoint and require it
+to exceed every other upper endpoint. Each threshold test must
+strictly separate $|e|$ from $1/100$. The calculation covers
+$24\,368$ classes representing $1\,024\,128$ cells. The minimum
+certified separation over the ranking and threshold tests exceeds
+$0.00004016$. All winners are as in Table~\ref{tab:secondary}.
+For $N=1,\ldots,23$ the counts above one percent are
+\[
+\begin{gathered}
+12,48,108,184,120,88,64,72,80,88,96,112,\\
+120,128,120,128,120,128,120,112,104,96,72.
+\end{gathered}
+\]
+For $24\le N\le63$ only the two specified classes, of size eight
+each, exceed the threshold. This proves Theorem~\ref{thm:secondary}.
+
+As a check, \texttt{review/turns.py} starts from integer nodes on the
+twelve base faces, reducing only by quarter-turns. It computes each
+area as $2\pi$ minus the sum of the signed exterior turns using
+160-bit ball arithmetic. This uses neither the diagonal formula nor
+the polar triangle decomposition. The audit evaluates $256\,032$ cells before rotation and reproduces
+the rankings, multiplicities and threshold counts. The check
+also encloses zero for the signed sum at every tested resolution.
+
+\section{Two terms of the mean absolute error}\label{sec:mean}
+
+Write $h=N^{-1}$, $k=\pi/4$, $c=k^2/6=\pi^2/96$ and
+$\kappa=32c/(3\sqrt3)=\pi^2/(9\sqrt3)$. In the open caps put
+$\ell_{rj}=L_{rj}-1$ for $r\ge2$ and $\ell_{10}=2\sqrt2/\pi-1$.
+The following result concerns the sum of absolute errors before division by
+$12N^2$. In particular, no cancellation of errors between different cells
+is allowed.
+
+\begin{theorem}\label{thm:mean}
+There is a constant $C$ such that
+\begin{equation}\label{eq:total}
+  \sum_i |e_i|=\kappa\log N+C+O(N^{-1}).
+\end{equation}
+An absolutely convergent representation of $C$ is given in
+\eqref{eq:constant}. In particular $3.9589<C<3.9590$.
+\end{theorem}
+
+The bound \eqref{eq:capbound} suffices for the maximum, but summing
+it with ring multiplicities would lose the logarithmic scale. We first
+subtract the two edge corrections \emph{within} a cell.
+
+\subsection{A uniform correction in the caps}
+For $2\le r<N$ set
+\[
+ s=r/N,\qquad p=s/\sqrt6,\qquad t=1/r,\qquad
+ v=(2j-r+1)/r.
+\]
+The $v$'s are the $r$ midpoints of a uniform partition of $[-1,1]$.
+Define
+\begin{equation}\label{eq:H}
+ H(s,v)=\frac{1}{12(1-s^2/6)^2}
+       +c\left(1-\frac{s^2}{6}(1+v^2)\right),\qquad
+ \beta(s,v)=\frac{c(3v^2-1)}{s^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:capexp}
+Uniformly in the open caps for $2\le r<N$,
+\begin{equation}\label{eq:exp}
+ e_{rj}=\ell_{rj}+h^2\bigl(H(s,v)+O(1/r)\bigr),\qquad
+ \left|\ell_{rj}-\frac{c(3v^2-1)}{r^2}\right|\le r^{-4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the second assertion use \eqref{eq:squeeze} with
+$u=r v\alpha$, $\alpha=k/r$, $b_0=u^2/[2(r^2-1)]$.
+Then $b_0\le 2\alpha^2/3$ and
+$|b_0-\alpha^2v^2/2|\le 2/(3r^4)$.
+Expanding $\sinc\alpha$ through the quadratic term, the error after
+multiplication by $r^4$ is bounded by
+$1/8+2/3+1/9+(7/6)/120<1$.
+Here the first term bounds the width in \eqref{eq:squeeze} and the
+last two account for the product and the sine remainder.
+
+For the first assertion, let $\epsilon=1$ denote the lower pair of
+edges and $\epsilon=-1$ the upper pair. Within each pair use
+$\sigma=\pm1$. The two longitude spans in \eqref{eq:wedge} are
+\[
+ d=kt\left(1+\frac{\sigma v}{1+\epsilon t}\right),\qquad
+ x=p,\qquad y=p(1+\epsilon t).
+\]
+We may reorder the two upper edges, since only their sum occurs.
+Write $W=p^2tU_\epsilon$, $1-D=p^2t^2 V_\epsilon$, suppressing
+$\sigma$ in the subscripts. Both quotients extend smoothly to
+$0\le p\le1/\sqrt6$, $0\le t\le1/2$, $|v|\le1$.
+For $U_\epsilon$ use $\sinc d$. For $V_\epsilon$ rationalize the
+square-root difference in
+\[
+ 1-D=\tfrac12\bigl((x-y)^2+
+       (\sqrt{1-x^2}-\sqrt{1-y^2})^2\bigr)+xy(1-\cos d).
+\]
+On this enlarged box $d$ may be signed. We use the smooth continuation
+of $\arctan(W/D)$ there, with $D>0$ since $x^2+y^2\le13/24$.
+
+Write $a_0=1+\sigma v$. Uniform Taylor expansion gives
+\begin{align*}
+ U_\epsilon &= U_0+\epsilon t U_1+O(t^2),&
+ U_0&=ka_0,\quad U_1=k,\\
+ V_\epsilon &= V_0+\epsilon t V_1+O(t^2),&
+ V_0&=\frac1{2(1-p^2)}+\frac{k^2a_0^2}{2},\\
+ && V_1&=\frac{p^2}{2(1-p^2)^2}+\frac{k^2(1-v^2)}2.
+\end{align*}
+Indeed the radial part of $V_\epsilon$ is
+$\{1+p^2(2+\epsilon t)^2/(\sqrt{1-x^2}+\sqrt{1-y^2})^2\}/2$.
+The angular part follows by expanding $1-\cos d$.
+Using $W(1-D)/D$ and the cubic term of the arctangent gives
+\[
+ \arctan(W/D)-W
+   =p^4t^3\bigl(U_\epsilon V_\epsilon-p^2 U_\epsilon^3/3+O(t^2)\bigr).
+\]
+All remainders are uniform, including at $p=0$, by the preceding
+factorizations. The term independent of $\epsilon$ cancels. After
+multiplying by two for \eqref{eq:wedge}, subtracting upper from lower
+and dividing by $A$, the coefficient of $h^2$ is
+\[
+ \frac{1}{3\pi}\sum_{\sigma=\pm1}
+  \bigl(U_1V_0+U_0V_1-p^2 U_0^2U_1\bigr)=H(s,v),
+\]
+since $p^4t^4=h^4/36$. This gives the first assertion.
+\end{proof}
+
+\subsection{The two remaining zones}
+The transition rings and the open equatorial belt have different
+pointwise scales. Their absolute errors have a particularly simple
+combined sum.
+
+\begin{lemma}\label{lem:beltexp}
+The two transition rings contribute $2-5\pi^2/216+O(h)$ to
+$\sum_i|e_i|$, and the open equatorial belt contributes
+$8/5+5\pi^2/216+O(h)$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:J}, uniformly for $|R|\le1$ and small $d$,
+\[
+ J(R,d)=Rd+R(1-R^2)d^3/12+O(d^5).
+\]
+For a transition cell let $v=(2j-N+1)/N$. Its upper spans are
+$kh(1\pm v/(1-h))$ and the lower ones are $kh$.
+The two half-colatitude differences in \eqref{eq:halfgaps} are
+$h/\sqrt5+O(h^2)$. Hence $R-M=(2/3)h^2/5+O(h^3)$ on both pairs.
+Their linear corrections cancel through order $h^3$ because the total
+spans agree. The difference of the sums of the cubed spans is
+$6(kh)^3v^2/(1-h)^2$. Substitution gives
+\begin{equation}\label{eq:transitionprofile}
+ e=h\left(-\tfrac14+\frac{5\pi^2}{576}v^2\right)+O(h^2).
+\end{equation}
+The coefficient is negative throughout. Summing over $8N$ cells and
+using the midpoint rule gives the first claim.
+
+In the belt, for an edge centered at height $M$ the endpoint heights
+are $M\pm h/3$. The squared half-colatitude difference is
+$h^2/[9(1-M^2)]+O(h^4)$. Thus
+\[
+ J(R,kh)-Mkh=h^3 f(M)+O(h^5),\qquad
+ f(z)=\frac{kz}{9(1-z^2)}+\frac{k^3 z(1-z^2)}{12}.
+\]
+All derivatives needed here are bounded on a neighborhood of
+$[-2/3,2/3]$. Taking the difference between $M=z+h/3$ and $M=z-h/3$
+and dividing the two-edge result by $A$ gives
+$e=h^2 f'(z)/k+O(h^3)$. The coefficient is positive since
+$f'(z)/k\ge1/9-k^2/36>0$. Each ring has $4N$ cells and the height
+spacing is $2h/3$. The Riemann sum is therefore
+$12f(2/3)/k+O(h)=8/5+5\pi^2/216+O(h)$.
+\end{proof}
+
+\subsection{Summing through the change of sign}
+Put
+\begin{align}
+ B_r&=8\sum_{j=0}^{r-1}|\ell_{rj}|,\qquad
+ F(s,v)=|\beta(s,v)+H(s,v)|-|\beta(s,v)|,\label{eq:defB}\\
+ I&=8\int_0^1 s\int_0^1 F(s,v)\,dv\,ds.\label{eq:defI}
+\end{align}
+Here $F$ is even in $v$, and $0<H\le 3/25+c<1/4$, so $|F|\le1/4$.
+With $\gamma$ denoting Euler's constant, the constant in
+Theorem~\ref{thm:mean} is
+\begin{equation}\label{eq:constant}
+ C=8(1-2\sqrt2/\pi)+\frac{18}{5}
+    +\kappa(\gamma-1)+\sum_{r=2}^{\infty}(B_r-\kappa/r)+I .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+The average of $g(v)=|3v^2-1|$ on $[-1,1]$ is $4/(3\sqrt3)$.
+Its $r$-point midpoint average has error at most $7/r^2$.
+On each subinterval containing no interior zero, the error for the
+local average is $1/r^2$ in magnitude by quadratic integration.
+At most two subintervals contain an interior zero, and on either the
+Lipschitz constant $6$ gives error at most $3/r$ for the local average.
+Lemma~\ref{lem:capexp} now yields
+\begin{equation}\label{eq:tail}
+ |B_r-\kappa/r|\le 8(1+7c)/r^3 .
+\end{equation}
+The sum of the $B_r$ for $2\le r<N$ consequently gives the logarithm,
+the term $\kappa(\gamma-1)$ and the series in \eqref{eq:constant},
+up to $O(h)$. The pole cells give the first term up to $O(h^2)$.
+Lemma~\ref{lem:beltexp} supplies $18/5+O(h)$.
+
+It remains to compute the absolute-value correction in the open caps.
+By \eqref{eq:exp}, replacing $h^{-2}(e_{rj}-\ell_{rj})$ by $H(s,v)$
+costs $O(h^2\sum_{r<N}r/r)=O(h)$ in the sum.
+For fixed $H$, the function $x\mapsto |x+H|-|x|$ is $2$-Lipschitz
+and bounded by $1/4$. Replacing $h^{-2}\ell_{rj}$ by $\beta(s,v)$
+inside this difference costs at most a constant times
+\[
+ h^2\sum_{r=2}^{N-1} r\min\{1,N^2/r^4\}=O(h),
+\]
+by splitting at $\sqrt N$. This step keeps the estimate uniform even
+on cells where the sign changes.
+
+For each $s>0$ the variation of $F(s,\cdot)$ is bounded uniformly.
+Indeed, on $0\le v\le1$,
+\[
+ F=H-2\min\{\max(-\beta,0),H\},
+\]
+where both $H$ and the minimum are nonincreasing and bounded by $1/4$.
+Thus the midpoint error in the angular average is $O(1/r)$.
+For fixed $v$, $sF(s,v)$ extends by zero at $s=0$ and is uniformly
+Lipschitz in $s$. A derivative of $\beta$ enters only where
+$-H<\beta<0$, where $s|\partial_s\beta|=2|\beta|\le2H$.
+The other pieces have uniformly bounded derivatives and the pieces
+join continuously. Hence the angular errors sum to $O(h)$ and the radial
+Riemann sum has error $O(h)$. In detail,
+\[
+ 8h^2\sum_{r=2}^{N-1}\sum_{j=0}^{r-1} F(rh,v_j)
+ =8h\sum_{r=2}^{N-1}(rh)\int_0^1 F(rh,v)\,dv+O(h)
+ = I+O(h).
+\]
+This proves \eqref{eq:total}. The numerical enclosure is justified
+below.
+\end{proof}
+
+\section{Other powers of the error}\label{sec:powers}
+The logarithm is specific to the first absolute moment.
+For $a>0$, let $M_a(N)=(12N^2)^{-1}\sum_i|e_i|^a$.
+
+\begin{theorem}\label{thm:powers}
+For $a>1$,
+\begin{equation}\label{eq:largepower}
+ \lim_{N\to\infty} N^2M_a(N)
+  =\frac23\sum_{r=1}^{\infty}\sum_{j=0}^{r-1}|\ell_{rj}|^a .
+\end{equation}
+In particular, $\sqrt{M_2(N)}\sim\rho/N$, where
+$0.0833386<\rho<0.0833388$. For $0<a<1$,
+\begin{equation}\label{eq:smallpower}
+ \lim_{N\to\infty}N^{2a}M_a(N)
+ =\frac23\int_0^1 s\int_0^1|\beta(s,v)+H(s,v)|^a\,dv\,ds
+   +\int_0^{2/3}|f'(z)/k|^a\,dz .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:exp} the cap errors are uniformly $O(r^{-2})$,
+including $r=1$ after increasing the constant. For $a>1$ the ring
+majorant is summable. Each fixed ring converges to its limiting
+profile. The remaining zones contribute $O(N^{1-a}+N^{2-2a})$
+to the unnormalized sum by Lemma~\ref{lem:beltexp}, which proves
+\eqref{eq:largepower}.
+
+For $0<a<1$ the transition term in $N^{2a}M_a$ is $O(N^{a-1})$.
+The open belt gives the second integral by its height spacing.
+For fixed $\eta>0$, $N^2e$ converges uniformly to $\beta+H$ on the
+cap grid with $s\ge\eta$. There the weighted midpoint sums converge
+to the first integral restricted to $s\ge\eta$.
+The missing rings contribute at most a constant times
+$N^{2a-2}\sum_{r<\eta N}r^{1-2a}=O(\eta^{2-2a})$.
+Letting $\eta$ tend to zero gives the claim.
+\end{proof}
+
+\subsection{Enclosures of the two constants}\label{sec:enclose}
+For a series cutoff $m$, \eqref{eq:tail} bounds the absolute tail of
+the residual series in \eqref{eq:constant} by $4(1+7c)/m^2$.
+For $\rho^2$ the omitted terms in \eqref{eq:largepower} lie in
+$[0,4c^2/(3m^2)]$ by $|\ell_{rj}|\le 2c/r^2$ for $r\ge2$.
+
+One integration in \eqref{eq:defI} can be performed exactly.
+Set $x=s^2$, $P=1/[12(1-x/6)^2]+c(1-x/6)$, $Q=-cx/6$,
+so $H=P+Qv^2$. Then $I=4\int_0^1 A_*(x)\,dx$, where for $x>0$
+\begin{equation}\label{eq:kernel}
+ A_*(x)=P+Q/3+\frac{4c}{3x}\left(
+ \frac{(1-xP/c)_+^{3/2}}{\sqrt{3+xQ/c}}-\frac1{\sqrt3}\right).
+\end{equation}
+Here $y_+=\max(y,0)$. To see this, integrate the two absolute
+quadratics in $v$. Both have positive quadratic coefficient and are
+positive at $v=1$ since $\beta(s,1)=2c/x>0$ and $H>0$.
+For $a>0$ and $a+b>0$,
+$\int_0^1|av^2+b|\,dv=a/3+b+4(-b)_+^{3/2}/(3\sqrt a)$.
+Also $|A_*|\le1/4$ directly from $|F|\le1/4$.
+
+The accompanying \texttt{review/constants.py} evaluates the series
+through $m=1024$ and encloses \eqref{eq:kernel} on each of $2^{19}$
+equal subintervals with 128-bit real balls \cite{arb}.
+It uses $[-1/4,1/4]$ on the first subinterval and whenever the sign of
+$1-xP/c$ is unresolved. Each interval covers the whole subinterval,
+so no unbounded quadrature remainder enters. Rounding outwards gives
+\[
+ \begin{split}
+ -0.606396 &<\kappa(\gamma-1)+\sum_{r\ge2}(B_r-\kappa/r)<-0.606382,\\
+  0.167846 &< I <0.167896 .
+ \end{split}
+\]
+The script checks the quoted enclosures for $C$ and $\rho$ after adding
+the analytic tails. The formulas for the constants and the asymptotic
+error estimates are analytic.
+
+\section{Implications and limits}
+At $N=256$ the maximum absolute relative error is about $9.9681\%$,
+while its grid mean is about $0.000947\%$. The two statistics answer
+different questions. A pole cell retains a nonvanishing \emph{relative}
+area deficit, even though its absolute solid-angle deficit tends to zero
+as $N^{-2}$. More generally the first absolute moment samples an
+increasing number of polar rings, whereas every higher fixed moment
+is asymptotically determined by the limiting profiles of fixed rings.
+
+If only the area of a complete HEALPix cell is required, the equal-area
+formula gives it exactly. When a computation requires intersections,
+a small difference between two total areas need not imply a small area
+of the symmetric difference. No overlap or flux bound follows from
+the maxima above. Resolving each side with additional boundary points
+changes the geometric problem. A natural extension is to determine
+the maximum jointly in the grid resolution and the number of subarcs
+per side.
+
+\paragraph{Reproducibility.}
+The companion supplement gives the commands and dependencies.
+The primary extremum theorem requires only the elementary inequalities
+and eleven small cases in Section~\ref{sec:proofmax}. The finite part
+of Theorem~\ref{thm:secondary} uses the integer calculation in
+Section~\ref{sec:finite}. Ball arithmetic is used to check the
+displayed numerical bounds on $C$ and $\rho$ and to run a separate
+audit of the geometry. Neither the floating-point examples nor the
+external cell-coordinate library are used to establish the theorems.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3.5pt}
+\bibitem{gorski}
+K.~M. G\'orski, E.~Hivon, A.~J. Banday, B.~D. Wandelt, F.~K. Hansen,
+M.~Reinecke and M.~Bartelmann.
+HEALPix: A framework for high-resolution discretization and fast
+analysis of data distributed on the sphere.
+\emph{Astrophys. J.} \textbf{622} (2005), 759--771.
+\dref{10.1086/427976}.
+
+\bibitem{calabretta}
+M.~R. Calabretta and B.~F. Roukema.
+Mapping on the HEALPix grid.
+\emph{Mon. Not. R. Astron. Soc.} \textbf{381} (2007), 865--872.
+\dref{10.1111/j.1365-2966.2007.12297.x}.
+
+\bibitem{cf}
+NCAS Computational Modelling Services.
+\href{https://ncas-cms.github.io/cf-python/method/cf.Field.regrids.html\#cf.Field.regrids}{\texttt{cf.Field.regrids}, HEALPix grids}.
+See also the
+\href{https://github.com/NCAS-CMS/cf-python/blob/1116789545dcacd40183ef8db5174fa9a281a578/cf/data/dask_utils_healpix.py\#L323-L342}{four-vertex construction} in \texttt{cf-python},
+commit \texttt{1116789}.
+
+\bibitem{chen}
+H.~Chen, P.~A. Ullrich, J.~Panetta, D.~Marsico, M.~Hanke, R.~Jain,
+C.~Zhang and R.~L. Jacob.
+Accurate and robust geometric algorithms for regridding on the sphere.
+\emph{Geosci. Model Dev.} \textbf{19} (2026).
+\dref{10.5194/gmd-19-6545-2026}.
+
+\bibitem{ring}
+HEALPix and healpy developers. RING and NESTED resolution conventions.
+\href{https://healpix.sourceforge.io/html/Healpix_cxx/healpix__base_8cc_source.html\#l00763}{HEALPix C++ \texttt{SetNside}} and
+\href{https://healpy.readthedocs.io/en/latest/generated/healpy.pixelfunc.isnsideok.html}{\texttt{healpy.pixelfunc.isnsideok}}.
+
+\bibitem{ux}
+UXarray developers.
+\href{https://uxarray.readthedocs.io/en/v2026.09.0/user-guide/healpix.html\#healpix-equal-area-property}{Working with HEALPix data, equal-area property}.
+User guide, version 2026.09.0.
+
+\bibitem{astro}
+Astro-CS-Database contributors.
+\href{https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/\%E5\%AE\%9E\%E9\%AA\%8C/healpix-polar/docs/DERIVATIONS-P3.md\#L48-L72}{HEALPix polar-cell derivations, D2}
+(in Chinese). Repository note, commit \texttt{217e56d}.
+See also \href{https://github.com/fujiaze/Astro-CS-Database/issues/15}{issue 15}.
+
+\bibitem{scan}
+Astro-CS-Database contributors.
+\href{https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/\%E5\%AE\%9E\%E9\%AA\%8C/healpix-polar/code/audit/route3/exp02_polar_limit.py\#L21-L65}{Polar-limit experiment, route 3},
+\texttt{exp02\_polar\_limit.py}, commit \texttt{217e56d}.
+
+\bibitem{drizzle}
+Astro-CS-Database contributors.
+\href{https://github.com/fujiaze/Astro-CS-Database/blob/c5fee09fedb97ccbe39cb47ea0985e0d8a339db2/docs/science/foundation/SPHERICAL_DRIZZLE.md\#L287-L299}{Spherical Drizzle, polar-cell comparisons}
+(in Chinese). Repository note, commit \texttt{c5fee09}.
+
+\bibitem{swanson}
+M.~E.~C. Swanson, M.~Tegmark, A.~J.~S. Hamilton and J.~C. Hill.
+Methods for rapidly processing angular masks of next-generation galaxy
+surveys. \emph{Mon. Not. R. Astron. Soc.} \textbf{387} (2008), 1391--1402.
+\dref{10.1111/j.1365-2966.2008.13296.x}.
+
+\bibitem{dggs}
+A.~Kmoch and I.~Vasilyev.
+Open-source DGGS comparison data supplement, v4 (2024).
+\dref{10.5281/zenodo.11125478}.
+See the corresponding
+\href{https://github.com/LandscapeGeoinformatics/dggs_comparisons/blob/v4.0.0/healpy_helper.py\#L56-L68}{corner extraction}
+and
+\href{https://github.com/LandscapeGeoinformatics/dggs_comparisons/blob/v4.0.0/cell_stats/compute_area_zsc_hpc.py\#L20-L40}{projected area calculation}.
+
+\bibitem{discrepancy}
+D.~Ferizovi\'c, J.~Hofstadler and M.~Mastrianni.
+The spherical cap discrepancy of HEALPix points.
+\arx{2203.07552}.
+
+\bibitem{vos}
+A.~Van Oosterom and J.~Strackee.
+The solid angle of a plane triangle.
+\emph{IEEE Trans. Biomed. Eng.} \textbf{BME-30} (1983), 125--126.
+\dref{10.1109/TBME.1983.325207}.
+
+\bibitem{arb}
+F.~Johansson. Arb: Efficient arbitrary-precision midpoint-radius
+interval arithmetic. \arx{1611.02831}.
+\end{thebibliography}
+\end{document}
