@@ -1,0 +1,17 @@
+{
+ "remainder_is_zero": true,
+ "prime": 401,
+ "beta": 70,
+ "R_beta": 59,
+ "Q_beta_deg": 5,
+ "Q_beta_irreducible": true,
+ "Q_beta_coeffs_asc": [
+  165,
+  163,
+  20,
+  253,
+  350,
+  143
+ ],
+ "elapsed_s": 0.87
+}

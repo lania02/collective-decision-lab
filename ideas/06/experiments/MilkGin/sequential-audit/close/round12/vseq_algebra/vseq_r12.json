@@ -1,0 +1,253 @@
+{
+ "round": 12,
+ "kappa": 2,
+ "h": 1,
+ "c": "1/5",
+ "unit": "V_F = V_acc / c = 5*V_acc",
+ "kkt_hp": {
+  "xA": "0.0641943875173785029858924451024",
+  "t": "0.29283146582607599337251205789",
+  "s": "0.869317680158503693373797002923",
+  "m": "0.0366787370762257811943444288713",
+  "n": "0.598164007632105103838944977326",
+  "lam": "0.113370253134929579558858509178",
+  "V_acc": "0.0826226658548702000674873514187",
+  "V_F": "0.413113329274351000337436757093",
+  "residual_max": 7.677762936575541e-122
+ },
+ "environment": {
+  "python": "3.12.10",
+  "sympy": "1.14.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "gmpy2": "absent",
+  "python_flint": "absent",
+  "note": "无 gmpy2/flint；GF(p) 多元算术走 sympy + 自写 vfield/modpoly，未安装新包。"
+ },
+ "baseline": {
+  "K_deg_t": 101,
+  "K_deg_V": 6,
+  "K_eval_hp": 3.068183415811079e-92,
+  "T163_deg_V": 258,
+  "T163_groups": [
+   43,
+   172
+  ],
+  "g48": {
+   "deg_xA": 48,
+   "deg_t": 33,
+   "bytes": 64530,
+   "resid_100digit": 2.3199144902516284e-105
+  }
+ },
+ "strict": {
+  "K_over_QQt": {
+   "factors": [
+    [
+     6,
+     1
+    ]
+   ],
+   "verdict": "K 在 QQ(t)[V] 仅有一个 V-承载因子 deg_V=6"
+  },
+  "f_factor": {
+   "deg_t": 39,
+   "deg_V": 6,
+   "bytes": 9523,
+   "QQt_factors": [
+    [
+     6,
+     1
+    ]
+   ],
+   "irreducible_over_QQt": true,
+   "gauss_note": "f 在 QQ(t)[V] 不可约（唯一因子 deg_V=6）；由 Gauss 引理，f 在 Q[t,V] 不可约。注意：这是一般纤维（t 超越）的不可约性；特化到 t=t* 后 f(t*,V) 是否仍不可约（即 [Q(t*,V*):Q(t*)]=6）本轮未证，属正则性/无降次缺口。",
+   "QQ_bivariate": [
+    {
+     "deg_t": 39,
+     "deg_V": 6,
+     "mult": 1
+    },
+    {
+     "deg_t": 1,
+     "deg_V": 0,
+     "mult": 1
+    },
+    {
+     "deg_t": 1,
+     "deg_V": 0,
+     "mult": 16
+    },
+    {
+     "deg_t": 1,
+     "deg_V": 0,
+     "mult": 20
+    },
+    {
+     "deg_t": 2,
+     "deg_V": 0,
+     "mult": 8
+    },
+    {
+     "deg_t": 9,
+     "deg_V": 0,
+     "mult": 1
+    }
+   ]
+  }
+ },
+ "modp_163": {
+  "p": 163,
+  "ext_deg": 43,
+  "Kp_deg_V": 6,
+  "h1_deg": 2,
+  "linear_roots": 2,
+  "attribution": [
+   {
+    "index": 1,
+    "orbit_deg": 43,
+    "coeffs_in_Fp": true,
+    "gcd_K_deg": 1,
+    "gcd_T43_deg": 43,
+    "gcd_T_deg": 43,
+    "eval_at_tstar": "175.532393575037",
+    "abs_diff_V_acc": "175.4"
+   },
+   {
+    "index": 2,
+    "orbit_deg": 43,
+    "coeffs_in_Fp": true,
+    "gcd_K_deg": 1,
+    "gcd_T43_deg": 43,
+    "gcd_T_deg": 43,
+    "eval_at_tstar": "153.18212315641",
+    "abs_diff_V_acc": "153.1"
+   }
+  ],
+  "R1p_beta_s": {
+   "deg_s": 6,
+   "dda_h1": 2,
+   "dda_h2": 2
+  },
+  "f43_split": {
+   "product_equals_f43": true,
+   "gcd_g1_g2_deg": 0,
+   "note": "两支轨道极小多项式互异（gcd 次数 0），乘积恰为 T163 的 43 组 f43（次数 86）。"
+  },
+  "T163_sdf": [
+   [
+    43,
+    86
+   ],
+   [
+    172,
+    172
+   ]
+  ],
+  "note": "两个 L_t V 支的 Frobenius 轨道极小多项式均整除 T163 的 43 组（gcd 次数 43）；数值求值在 t* 实根处均远离 V_acc（弱旁证：本支 α* 不在这两个 L_t 支内）。"
+ },
+ "multiprime": {
+  "cheap_scan_le_700": {
+   "nondegenerate": 123,
+   "pt_reduced": 2,
+   "K_zero": 0
+  },
+  "T_p": {
+   "163": {
+    "deg_V": 258,
+    "sdf": [
+     43,
+     172
+    ],
+    "groups": [
+     [
+      43,
+      86
+     ],
+     [
+      172,
+      172
+     ]
+    ],
+    "time_s": 318.7,
+    "source": "R10 落盘 T_p163 系数"
+   },
+   "421": {
+    "deg_V": 258,
+    "sdf": [
+     43,
+     86,
+     129
+    ],
+    "groups": [
+     [
+      43,
+      43
+     ],
+     [
+      86,
+      86
+     ],
+     [
+      129,
+      129
+     ]
+    ],
+    "time_s": 337.8,
+    "source": "probe5_tp.py 复算，未落盘系数"
+   },
+   "note": "T_p=Res_t(Pt,K) 每素数约 300–350s（sympy GF(p) Euclidean）；无 gmpy2/flint。两素数 T_p 次数均为 258；SDF 分组随素数变化（163: 43/172；421: 43/86/129），含重因子/坏约化。分支定位未闭合前，无法从中挑出 α* 对应的 m_V 因子，CRT 未启动。"
+  }
+ },
+ "xA_side": {
+  "g48": {
+   "deg_xA": 48,
+   "deg_t": 33,
+   "bytes": 64530,
+   "QQ_factors": [
+    [
+     48,
+     33,
+     1
+    ]
+   ],
+   "resid_100digit": 2.3199144902516284e-105
+  },
+  "modp_res_t": {
+   "status": "not_returned_within_threshold",
+   "note": "Res_t(Pt,g48) mod 163 探针 >7min 未返回（R10 记录）；本轮 g48(β,xA) 在 L_t 上 deg_xA 由 48 降至 33，DDA h1 亦超时未返回（probe6_xa.py）。QQ 同向结式 R9 爆炸。无 gmpy2/flint，换消元序/子结式/求值-插值未在预算内跑通。"
+  }
+ },
+ "degree_bounds": {
+  "Pt_degree": 43,
+  "Ps_degree": 43,
+  "K_min_V_deg_over_QQt": 6,
+  "upper_degree_V": 258,
+  "f_irreducible_over_QQt": true,
+  "ruled_out": [
+   "deg(V*)=1（α*∈Q）数值排除",
+   "α*∈Q(t*)（R11 无 QQ(t)[V] 一次因子）",
+   "α*∈Q(s*)（R11 无 QQ(s)[V] 一次因子）"
+  ],
+  "possible_divisors_of_258": [
+   2,
+   3,
+   6,
+   86,
+   129,
+   258
+  ],
+  "note": "258=2·3·43；deg(V*) 是塔次数因数。R11 已排除 α*∈Q(t*)/Q(s*)（43 素数 ⇒ 排除 deg 1/43）；本轮 f 在 Q[t,V] 不可约仅证一般纤维塔次数 6，特化是否降次未证；严格下界未建立。",
+  "T_p_degree_258_two_primes": "p=163/421 T_p 次数均 258（旁证上界紧致，非下界证明）。"
+ },
+ "failed_routes": [
+  "m_V QQ 极小多项式：未取得；缺 V*→F_{p^k} 剩余映射，43/86/129/172 组内因子未归属 α*，CRT 重构未启动。",
+  "f 特化不可约性：f/QQ(t)[V] 不可约已证；f(t*,V) 在 Q(t*) 上是否保持 6 次（正则/无降次）未证。",
+  "QQ Res_t(Pt,K)：R9/R10 记录爆炸超阈值；本轮未强行计算。",
+  "多素数 T_p：每素数约 300–350s，仅补 p=421；p=7 结式恒零（坏约化，R10 记录）。",
+  "xA 单变量化：Res_t(Pt,g48) mod 163 >7min 未返回；g48(β,xA) L_t DDA 超时；QQ 结式爆炸；无 gmpy2/flint。",
+  "GF 多元 gcd/结式链：sympy GF(p) 带额外参数触发域统一异常（R10 记录）。",
+  "数值 PSLQ/LLL：R10 扫 d=1..8 无断点（旁证，非证明）。"
+ ],
+ "elapsed_s": 173.5
+}

@@ -1,0 +1,54 @@
+{
+ "note": "R18 对 R12 路线(c) 固定先验 P0 的可行域口径审计；全部 Fraction 精确算术",
+ "r12_record": "close/round12/kstar_struct/check_r12_tight.json",
+ "old_prior_feasible_flag": true,
+ "legacy_predicate": "r_i - r_j - r_l >= -1  (floor=3/5; equals D(h) only at h=1)",
+ "missing_predicate": "r_i - r_j - r_l >= -h  for each h in strip",
+ "p0_worlds": [
+  [
+   "228/341",
+   "303/923",
+   "303/923"
+  ],
+  [
+   "303/923",
+   "228/341",
+   "303/923"
+  ],
+  [
+   "303/923",
+   "303/923",
+   "228/341"
+  ]
+ ],
+ "p0_weights": [
+  "1/3",
+  "1/3",
+  "1/3"
+ ],
+ "p0_required_h": "228/341",
+ "p0_required_h_float": 0.6686217008797654,
+ "strip_left_endpoint": "2/3",
+ "feasible_at_strip_left": false,
+ "feasible_from_wh": true,
+ "violation_at_strip_left": "2/1023",
+ "violation_at_strip_left_float": 0.0019550342130987292,
+ "missing_left_interval": [
+  "2/3",
+  "228/341"
+ ],
+ "missing_left_interval_length": "2/1023",
+ "old_L_matches_recompute": true,
+ "old_L": "9717458856512807/155897174621652035",
+ "old_Lc": "9717458856512807/31179434924330407",
+ "old_Lc_float": 0.3116624428921235,
+ "old_right_segment": [
+  "228/341",
+  "h_q+1/30"
+ ],
+ "old_margin_at_hhi30_upper": "137675666393677981365640437626737325782651983113/1332979713779229705372708096000000000000000000000000",
+ "old_margin_at_hhi30_upper_float": 0.00010328414226450865,
+ "old_right_margin_positive": true,
+ "defect_confirmed": true,
+ "conclusion": "P0 仅在 h>=WH=228/341 可行；h=2/3 时 (WH,TT,TT) 约束 slack=-2/1023，旧证书有效区间为 [WH,HHI30]，不覆盖 [2/3,WH)。R18 分段先验修复整条带并推进到 1/28。"
+}

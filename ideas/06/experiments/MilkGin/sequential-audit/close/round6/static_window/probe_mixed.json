@@ -1,0 +1,38 @@
+{
+ "1.67": {
+  "kappa": 1.67,
+  "h": 0.6699999999999999,
+  "n_worlds": 1710,
+  "lp_sup_c": 0.05923978164371509,
+  "psi": 0.31381602469135794,
+  "psi_minus_lp": 0.25457624304764287,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+ },
+ "1.68": {
+  "kappa": 1.68,
+  "h": 0.6799999999999999,
+  "n_worlds": 1714,
+  "lp_sup_c": 0.061659435876427894,
+  "psi": 0.32920335802469125,
+  "psi_minus_lp": 0.26754392214826334,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+ },
+ "1.7": {
+  "kappa": 1.7,
+  "h": 0.7,
+  "n_worlds": 1822,
+  "lp_sup_c": 0.0663460594759054,
+  "psi": 0.35935802469135797,
+  "psi_minus_lp": 0.2930119652154526,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+ },
+ "1.75": {
+  "kappa": 1.75,
+  "h": 0.75,
+  "n_worlds": 2107,
+  "lp_sup_c": 0.07632967373144328,
+  "psi": 0.43094135802469136,
+  "psi_minus_lp": 0.3546116842932481,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+ }
+}

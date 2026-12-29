@@ -1,0 +1,86 @@
+{
+ "phi_formula": "max(0,2M−1) + (1/3)Σ r_i²(1−2r_i)",
+ "lemmas": {
+  "A_f_max": "f(x)≤1/27 on [0,1]，等号 x=1/3；f(1/3)=1/27",
+  "f_at_third": "1/27",
+  "B_g_derivative": "-2*x**2 + 2*x/3 + 2",
+  "g'(1/2)": "11/6",
+  "g'(1)": "2/3",
+  "g''<0_on_[1/2,1]": "2/3 - 4*x",
+  "g_increasing": true,
+  "C_M≤h": "两条非最大坐标约束 r_M+r_k−r_j≤h 与 r_M+r_j−r_k≤h 求和 ⟹ M≤h",
+  "h_star_gt_14/27": true,
+  "psi_h_star": "ψ(h*)=2h*−1≈0.204296 > 1/27"
+ },
+ "equality_points": [
+  {
+   "h": "3/5",
+   "Phi": "2032/10125",
+   "psi": "2032/10125",
+   "equal": true,
+   "direct_model": "2032/10125",
+   "direct_matches": true
+  },
+  {
+   "h": "6021/10000",
+   "Phi": "8270728958953/40500000000000",
+   "psi": "8270728958953/40500000000000",
+   "equal": true,
+   "direct_model": "8270728958953/40500000000000",
+   "direct_matches": true
+  },
+  {
+   "h": "61/100",
+   "Phi": "8804863/40500000",
+   "psi": "8804863/40500000",
+   "equal": true,
+   "direct_model": "8804863/40500000",
+   "direct_matches": true
+  },
+  {
+   "h": "5/8",
+   "Phi": "5021/20736",
+   "psi": "5021/20736",
+   "equal": true,
+   "direct_model": "5021/20736",
+   "direct_matches": true
+  },
+  {
+   "h": "1",
+   "Phi": "56/81",
+   "psi": "56/81",
+   "equal": true,
+   "direct_model": "56/81",
+   "direct_matches": true
+  }
+ ],
+ "psi_below_platform": [
+  {
+   "h": "603/1000",
+   "g_psi": "-11196629/40500000000",
+   "psi<platform": true
+  },
+  {
+   "h": "61/100",
+   "g_psi": "-105137/40500000",
+   "psi<platform": true
+  },
+  {
+   "h": "5/8",
+   "g_psi": "-163/20736",
+   "psi<platform": true
+  },
+  {
+   "h": "1",
+   "g_psi": "-25/81",
+   "psi<platform": true
+  }
+ ],
+ "numeric_sanity": {
+  "points": 78405,
+  "violations": 0,
+  "worst_G_float": 4.766024691358024e-06,
+  "note": "数值抽查（非证书）；解析证明见 lemma_checks。"
+ },
+ "conclusion": "∀h∈[h*,1]：sup_{r∈D(1+h)} Φ(r) = ψ(h)（上界解析证明，等号轨道点取到）；h>h* 时 ψ(h)<2h−1。"
+}

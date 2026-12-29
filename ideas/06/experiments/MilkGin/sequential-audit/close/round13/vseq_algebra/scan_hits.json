@@ -1,0 +1,9 @@
+{
+ "hits": [],
+ "stat": {
+  "tested": 300,
+  "with_root": 196,
+  "irred_tests": 312,
+  "elapsed_s": 1.57
+ }
+}

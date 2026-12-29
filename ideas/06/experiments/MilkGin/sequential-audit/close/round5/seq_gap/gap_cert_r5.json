@@ -1,0 +1,202 @@
+[
+ {
+  "kappa": "13/8",
+  "kappa_float": 1.625,
+  "h": "5/8",
+  "prior_worlds": [
+   [
+    "5/8",
+    "1/3",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "5/8",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "1/3",
+    "5/8"
+   ]
+  ],
+  "prior_weights": [
+   "1/3",
+   "1/3",
+   "1/3"
+  ],
+  "Ls_acc": "5021/103680",
+  "Ls_c": 0.24213927469135801,
+  "Lq_acc": "5021/103680",
+  "Lq_c": 0.24213927469135801,
+  "orbit_separates": false,
+  "platform_ref_c": 0.25,
+  "policy": "LP \u5bf9\u79f0\u8ba1\u5212: root 1/3; x1=1 \u590d\u5ba1\u540c\u7c7b, x2=1->J_c1; x1=0 \u7b2c\u4e8c\u7c7b\u5747\u5300 1/3, \u6052 MAJ",
+  "bnb_closed": false,
+  "boxes": 10001,
+  "Uq_acc": "8/45",
+  "Uq_c": 0.8888888888888888,
+  "margin_acc": "-13411/103680",
+  "margin_c": -0.6467496141975309,
+  "gap_lower_c": null,
+  "certified_gap_c": null,
+  "orbit_policy_acc": [
+   "5021/103680",
+   "5021/103680",
+   "5021/103680"
+  ],
+  "PASS": false,
+  "reason": "\u8f68\u9053\u5148\u9a8c\u4e0d\u5206\u79bb\uff1a\u53cd\u5411\u5f52\u7eb3 L_q=L_s\uff08Fraction \u7cbe\u786e\uff09\uff0c\u4efb\u4f55\u987a\u5e8f\u7b56\u7565\u5728\u8f68\u9053\u4e16\u754c\u4e0a\u7684\u671f\u671b\u6094\u635f \u2265 L_q=L_s\uff0c\u6545 U_q/c \u2265 L_s/c\uff0c\u4e25\u683c gap \u4e0d\u6210\u7acb\uff1b\u77ed\u5256\u5206\u4ec5\u4f5c\u4e0a\u754c\u53c2\u8003",
+  "dt": 49.0037944316864
+ },
+ {
+  "kappa": "81/50",
+  "kappa_float": 1.62,
+  "h": "31/50",
+  "prior_worlds": [
+   [
+    "31/50",
+    "1/3",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "31/50",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "1/3",
+    "31/50"
+   ]
+  ],
+  "prior_weights": [
+   "1/3",
+   "1/3",
+   "1/3"
+  ],
+  "Ls_acc": "592159/12656250",
+  "Ls_c": 0.23393935802469135,
+  "Lq_acc": "592159/12656250",
+  "Lq_c": 0.23393935802469135,
+  "orbit_separates": false,
+  "platform_ref_c": 0.24,
+  "policy": "LP \u5bf9\u79f0\u8ba1\u5212: root 1/3; x1=1 \u590d\u5ba1\u540c\u7c7b, x2=1->J_c1; x1=0 \u7b2c\u4e8c\u7c7b\u5747\u5300 1/3, \u6052 MAJ",
+  "bnb_closed": false,
+  "boxes": 10001,
+  "Uq_acc": "8/45",
+  "Uq_c": 0.8888888888888888,
+  "margin_acc": "-1657841/12656250",
+  "margin_c": -0.6549495308641975,
+  "gap_lower_c": null,
+  "certified_gap_c": null,
+  "orbit_policy_acc": [
+   "592159/12656250",
+   "592159/12656250",
+   "592159/12656250"
+  ],
+  "PASS": false,
+  "reason": "\u8f68\u9053\u5148\u9a8c\u4e0d\u5206\u79bb\uff1a\u53cd\u5411\u5f52\u7eb3 L_q=L_s\uff08Fraction \u7cbe\u786e\uff09\uff0c\u4efb\u4f55\u987a\u5e8f\u7b56\u7565\u5728\u8f68\u9053\u4e16\u754c\u4e0a\u7684\u671f\u671b\u6094\u635f \u2265 L_q=L_s\uff0c\u6545 U_q/c \u2265 L_s/c\uff0c\u4e25\u683c gap \u4e0d\u6210\u7acb\uff1b\u77ed\u5256\u5206\u4ec5\u4f5c\u4e0a\u754c\u53c2\u8003",
+  "dt": 49.52031898498535
+ },
+ {
+  "kappa": "323/200",
+  "kappa_float": 1.615,
+  "h": "123/200",
+  "prior_worlds": [
+   [
+    "123/200",
+    "1/3",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "123/200",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "1/3",
+    "123/200"
+   ]
+  ],
+  "prior_weights": [
+   "1/3",
+   "1/3",
+   "1/3"
+  ],
+  "Ls_acc": "73124891/1620000000",
+  "Ls_c": 0.22569410802469136,
+  "Lq_acc": "73124891/1620000000",
+  "Lq_c": 0.22569410802469136,
+  "orbit_separates": false,
+  "platform_ref_c": 0.23,
+  "policy": "LP \u5bf9\u79f0\u8ba1\u5212: root 1/3; x1=1 \u590d\u5ba1\u540c\u7c7b, x2=1->J_c1; x1=0 \u7b2c\u4e8c\u7c7b\u5747\u5300 1/3, \u6052 MAJ",
+  "bnb_closed": false,
+  "boxes": 10001,
+  "Uq_acc": "8/45",
+  "Uq_c": 0.8888888888888888,
+  "margin_acc": "-214875109/1620000000",
+  "margin_c": -0.6631947808641976,
+  "gap_lower_c": null,
+  "certified_gap_c": null,
+  "orbit_policy_acc": [
+   "73124891/1620000000",
+   "73124891/1620000000",
+   "73124891/1620000000"
+  ],
+  "PASS": false,
+  "reason": "\u8f68\u9053\u5148\u9a8c\u4e0d\u5206\u79bb\uff1a\u53cd\u5411\u5f52\u7eb3 L_q=L_s\uff08Fraction \u7cbe\u786e\uff09\uff0c\u4efb\u4f55\u987a\u5e8f\u7b56\u7565\u5728\u8f68\u9053\u4e16\u754c\u4e0a\u7684\u671f\u671b\u6094\u635f \u2265 L_q=L_s\uff0c\u6545 U_q/c \u2265 L_s/c\uff0c\u4e25\u683c gap \u4e0d\u6210\u7acb\uff1b\u77ed\u5256\u5206\u4ec5\u4f5c\u4e0a\u754c\u53c2\u8003",
+  "dt": 49.138263463974
+ },
+ {
+  "kappa": "161/100",
+  "kappa_float": 1.61,
+  "h": "61/100",
+  "prior_worlds": [
+   [
+    "61/100",
+    "1/3",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "61/100",
+    "1/3"
+   ],
+   [
+    "1/3",
+    "1/3",
+    "61/100"
+   ]
+  ],
+  "prior_weights": [
+   "1/3",
+   "1/3",
+   "1/3"
+  ],
+  "Ls_acc": "8804863/202500000",
+  "Ls_c": 0.21740402469135803,
+  "Lq_acc": "8804863/202500000",
+  "Lq_c": 0.21740402469135803,
+  "orbit_separates": false,
+  "platform_ref_c": 0.22,
+  "policy": "LP \u5bf9\u79f0\u8ba1\u5212: root 1/3; x1=1 \u590d\u5ba1\u540c\u7c7b, x2=1->J_c1; x1=0 \u7b2c\u4e8c\u7c7b\u5747\u5300 1/3, \u6052 MAJ",
+  "bnb_closed": false,
+  "boxes": 10001,
+  "Uq_acc": "8/45",
+  "Uq_c": 0.8888888888888888,
+  "margin_acc": "-27195137/202500000",
+  "margin_c": -0.6714848641975308,
+  "gap_lower_c": null,
+  "certified_gap_c": null,
+  "orbit_policy_acc": [
+   "8804863/202500000",
+   "8804863/202500000",
+   "8804863/202500000"
+  ],
+  "PASS": false,
+  "reason": "\u8f68\u9053\u5148\u9a8c\u4e0d\u5206\u79bb\uff1a\u53cd\u5411\u5f52\u7eb3 L_q=L_s\uff08Fraction \u7cbe\u786e\uff09\uff0c\u4efb\u4f55\u987a\u5e8f\u7b56\u7565\u5728\u8f68\u9053\u4e16\u754c\u4e0a\u7684\u671f\u671b\u6094\u635f \u2265 L_q=L_s\uff0c\u6545 U_q/c \u2265 L_s/c\uff0c\u4e25\u683c gap \u4e0d\u6210\u7acb\uff1b\u77ed\u5256\u5206\u4ec5\u4f5c\u4e0a\u754c\u53c2\u8003",
+  "dt": 43.99118614196777
+ }
+]

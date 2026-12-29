@@ -1,0 +1,627 @@
+{
+ "model": "R_w=Φ+wD；可行域 U(hmax)={r∈[0,1]^3: r_j+r_l−r_i≤hmax}；扇区 S_k 与 chamber B (r_k≥1/2) 剪枝；F 单位=悔损/c。",
+ "h_q": "5/24 + sqrt(105)/24",
+ "prior_window": {
+  "lo": "6021/10000",
+  "hi": "2/3",
+  "note": "R6 轨道先验 λ_h 上 960 条纯静态策略 gap'=E_s−ψ≥0 的认证区间；h>2/3 两条见证策略 gap' 转负（根 2/3），先验下界 F_s≥ψ(h) 不再认证。"
+ },
+ "reuse_R7": {
+  "identity": {
+   "B_identity_psi_minus_Phi": true,
+   "f_square_decomposition": true,
+   "D_orbit_eq_G": true,
+   "gprime_decreasing_on_[1/2,1]": true,
+   "gpp": "2/3 - 4*x"
+  },
+  "pointwise": {
+   "A_M<=1/2_R0=0": true,
+   "k=1_R0=2r1-1": true,
+   "k=2_R0=2r2-1": true,
+   "k=3_R0=2r3-1": true,
+   "strategies": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "note": "E_6=(1/6)Σ E_s；Φ=R0+(1/3)Σf(r_i)；D=全局三次多项式；4 区多项式展开判零。"
+  },
+  "lemma": {
+   "derivation": "D(1+h): r_j+r_l−r_i≤h ∀i。设 M=r3=max，u=r1，v=r2，u≥v。i=2 约束 M+u−v≤h；u−v≥0 ⟹ M≤M+u−v≤h，故 M−h≤0。",
+   "algebra_identity": "0",
+   "gprime": "-2*h**2 + 2*h/3 + 2",
+   "gprime_decreasing_on_[1/2,1]": true,
+   "gprime_1": "2/3"
+  }
+ },
+ "R9_replay": {
+  "eps0_1/100": {
+   "match": true,
+   "chain_covered": true,
+   "bnb": {
+    "D_upper": "19/192",
+    "L_M": "407/768",
+    "L_uv": "3193/12288",
+    "D_closed": true,
+    "L_M_closed": true,
+    "L_uv_closed": true
+   }
+  },
+  "eps0_1/50": {
+   "match": true,
+   "chain_covered": true,
+   "bnb": {
+    "D_upper": "19/192",
+    "L_M": "36037/65536",
+    "L_uv": "829/3072",
+    "D_closed": true,
+    "L_M_closed": true,
+    "L_uv_closed": true
+   }
+  },
+  "eps0_1/30": {
+   "match": true,
+   "chain_covered": false,
+   "bnb": {
+    "D_upper": "19/192",
+    "L_M": "1751/3072",
+    "L_uv": "829/3072",
+    "D_closed": true,
+    "L_M_closed": true,
+    "L_uv_closed": true
+   }
+  }
+ },
+ "cases": {
+  "eps0_1/32": {
+   "case": {
+    "key": "eps0_1/32",
+    "eps0": "1/32",
+    "hmax": "3333/5000",
+    "target_LM": "57/100",
+    "target_Luv": "27/100",
+    "primary": "True",
+    "chain": "True"
+   },
+   "rec": {
+    "hmax": "3333/5000",
+    "hmax_f": 0.6666,
+    "eps0": "1/32",
+    "eps0_f": 0.03125,
+    "D_U": "19/192",
+    "D_U_f": 0.09895833333333333,
+    "D_closed": true,
+    "D_boxes": 41,
+    "L_M": "1751/3072",
+    "L_M_f": 0.5699869791666666,
+    "L_M_closed": true,
+    "L_M_boxes": 514,
+    "L_uv": "829/3072",
+    "L_uv_f": 0.2698567708333333,
+    "L_uv_closed": true,
+    "L_uv_boxes": 1142,
+    "alpha_sym": "1048576*sqrt(105)/18555507",
+    "alpha_f": 0.5790575620686005,
+    "c_proof_sym": "18350080/166999563",
+    "c_proof": 0.10988100609580637,
+    "margin_A_sym": "-347/576 + 285956905*sqrt(105)/3562657344",
+    "margin_A": 0.22004156112331025,
+    "margin_B_sym": "19446111/12500000 - 56032*sqrt(105)/55666521",
+    "margin_B": 1.5453746527947783,
+    "w_max": 0.018095548814643765,
+    "dt": 2.214088201522827,
+    "margin_A_pos": true,
+    "margin_B_pos": true,
+    "w_lt_1": true,
+    "cpr_gt_1_10": true
+   },
+   "chain_covered": true
+  },
+  "eps0_1/33": {
+   "case": {
+    "key": "eps0_1/33",
+    "eps0": "1/33",
+    "hmax": "333/500",
+    "target_LM": "57/100",
+    "target_Luv": "27/100",
+    "primary": "False",
+    "chain": "True"
+   },
+   "rec": {
+    "hmax": "333/500",
+    "hmax_f": 0.666,
+    "eps0": "1/33",
+    "eps0_f": 0.030303030303030304,
+    "D_U": "19/192",
+    "D_U_f": 0.09895833333333333,
+    "D_closed": true,
+    "D_boxes": 41,
+    "L_M": "1751/3072",
+    "L_M_f": 0.5699869791666666,
+    "L_M_closed": true,
+    "L_M_boxes": 514,
+    "L_uv": "829/3072",
+    "L_uv_f": 0.2698567708333333,
+    "L_uv_closed": true,
+    "L_uv_boxes": 1142,
+    "alpha_sym": "1048576*sqrt(105)/18555507",
+    "alpha_f": 0.5790575620686005,
+    "c_proof_sym": "18350080/166999563",
+    "c_proof": 0.10988100609580637,
+    "margin_A_sym": "-347/576 + 9437200457*sqrt(105)/117567692352",
+    "margin_A": 0.220095824921839,
+    "margin_B_sym": "194611/125000 - 1793024*sqrt(105)/1836995193",
+    "margin_B": 1.5468863251343303,
+    "w_max": 0.017547198850563654,
+    "dt": 2.252305269241333,
+    "margin_A_pos": true,
+    "margin_B_pos": true,
+    "w_lt_1": true,
+    "cpr_gt_1_10": true
+   },
+   "chain_covered": true
+  },
+  "eps0_1/34": {
+   "case": {
+    "key": "eps0_1/34",
+    "eps0": "1/34",
+    "hmax": "333/500",
+    "target_LM": "57/100",
+    "target_Luv": "27/100",
+    "primary": "False",
+    "chain": "True"
+   },
+   "rec": {
+    "hmax": "333/500",
+    "hmax_f": 0.666,
+    "eps0": "1/34",
+    "eps0_f": 0.029411764705882353,
+    "D_U": "19/192",
+    "D_U_f": 0.09895833333333333,
+    "D_closed": true,
+    "D_boxes": 41,
+    "L_M": "1751/3072",
+    "L_M_f": 0.5699869791666666,
+    "L_M_closed": true,
+    "L_M_boxes": 514,
+    "L_uv": "829/3072",
+    "L_uv_f": 0.2698567708333333,
+    "L_uv_closed": true,
+    "L_uv_boxes": 1142,
+    "alpha_sym": "1048576*sqrt(105)/18555507",
+    "alpha_f": 0.5790575620686005,
+    "c_proof_sym": "18350080/166999563",
+    "c_proof": 0.10988100609580637,
+    "margin_A_sym": "-347/576 + 4861889977*sqrt(105)/60565174848",
+    "margin_A": 0.22014689673221902,
+    "margin_B_sym": "194611/125000 - 52736*sqrt(105)/55666521",
+    "margin_B": 1.5471804920421441,
+    "w_max": 0.017031104766723544,
+    "dt": 2.1086597442626953,
+    "margin_A_pos": true,
+    "margin_B_pos": true,
+    "w_lt_1": true,
+    "cpr_gt_1_10": true
+   },
+   "chain_covered": true
+  },
+  "eps0_1/31": {
+   "case": {
+    "key": "eps0_1/31",
+    "eps0": "1/31",
+    "hmax": "167/250",
+    "target_LM": "57/100",
+    "target_Luv": "27/100",
+    "primary": "False",
+    "chain": "False"
+   },
+   "rec": {
+    "hmax": "167/250",
+    "hmax_f": 0.668,
+    "eps0": "1/31",
+    "eps0_f": 0.03225806451612903,
+    "D_U": "19/192",
+    "D_U_f": 0.09895833333333333,
+    "D_closed": true,
+    "D_boxes": 41,
+    "L_M": "1751/3072",
+    "L_M_f": 0.5699869791666666,
+    "L_M_closed": true,
+    "L_M_boxes": 536,
+    "L_uv": "829/3072",
+    "L_uv_f": 0.2698567708333333,
+    "L_uv_closed": true,
+    "L_uv_boxes": 1142,
+    "alpha_sym": "1048576*sqrt(105)/18555507",
+    "alpha_f": 0.5790575620686005,
+    "c_proof_sym": "18350080/166999563",
+    "c_proof": 0.10988100609580637,
+    "margin_A_sym": "-347/576 + 8864041463*sqrt(105)/110442377664",
+    "margin_A": 0.21998379643455382,
+    "margin_B_sym": "145583/93750 - 1793024*sqrt(105)/1725662151",
+    "margin_B": 1.5422383891214915,
+    "w_max": 0.018679276195761308,
+    "dt": 2.260079860687256,
+    "margin_A_pos": true,
+    "margin_B_pos": true,
+    "w_lt_1": true,
+    "cpr_gt_1_10": true
+   },
+   "chain_covered": false
+  },
+  "eps0_1/30": {
+   "case": {
+    "key": "eps0_1/30",
+    "eps0": "1/30",
+    "hmax": "669/1000",
+    "target_LM": "57/100",
+    "target_Luv": "27/100",
+    "primary": "False",
+    "chain": "False"
+   },
+   "rec": {
+    "hmax": "669/1000",
+    "hmax_f": 0.669,
+    "eps0": "1/30",
+    "eps0_f": 0.03333333333333333,
+    "D_U": "19/192",
+    "D_U_f": 0.09895833333333333,
+    "D_closed": true,
+    "D_boxes": 41,
+    "L_M": "1751/3072",
+    "L_M_f": 0.5699869791666666,
+    "L_M_closed": true,
+    "L_M_boxes": 536,
+    "L_uv": "829/3072",
+    "L_uv_f": 0.2698567708333333,
+    "L_uv_closed": true,
+    "L_uv_boxes": 1142,
+    "alpha_sym": "1048576*sqrt(105)/18555507",
+    "alpha_f": 0.5790575620686005,
+    "c_proof_sym": "18350080/166999563",
+    "c_proof": 0.10988100609580637,
+    "margin_A_sym": "-347/576 + 4288730983*sqrt(105)/53439860160",
+    "margin_A": 0.21992218076654696,
+    "margin_B_sym": "775439/500000 - 896512*sqrt(105)/834997815",
+    "margin_B": 1.5398761576477635,
+    "w_max": 0.019301918735620018,
+    "dt": 2.0485215187072754,
+    "margin_A_pos": true,
+    "margin_B_pos": true,
+    "w_lt_1": true,
+    "cpr_gt_1_10": true
+   },
+   "chain_covered": false
+  }
+ },
+ "ceiling": {
+  "expr": "11/24 - sqrt(105)/24",
+  "float": 0.031377051418350066,
+  "note": "现有 R6 轨道先验窗允许的最大 ε0；单位分数最大可达 1/32。"
+ },
+ "theorem": "定理（R10 窗内外扩版，[已证]）：c=1/5，F 单位=悔损/c。主证书 ε0=1/32，Δ=h−h_q∈(0,1/32]。可行域 Bernstein B&B（扇区+chamber B 剪枝）严格给出 D_U^*=19/192、L_M^*=1751/3072、L_uv^*=829/3072。取 w=α*Δ，α*=κ1/(9 L_uv²)，κ1=√105/27，二次系数 c_proof=κ1²/(18 L_uv²)=18350080/166999563≈0.109881>0.1。chamber A：ψ−R_w≥m0−αε0D_U^*>0；chamber B：ψ−R_w≥c_proof·Δ²+(4/9)αΔ³≥c_proof·Δ²。结论链：gap_acc=c·gap_F≥c·c_proof·Δ²>0；静态先验 F_s≥cψ(h) 于 h∈[6021/10000,2/3]（R6 static_window）覆盖 [h_q,h_q+1/32]；R5 认证 κ∈[3/2,1+h_q] gap=0。κ*=1+h_q 结论不变。",
+ "blockers": [
+  "先验窗天花板：ε0≤(11−√105)/24≈0.031377；1/31 及以上超出 R6 轨道先验窗，局部 B&B 常数虽闭合，但静态侧下界 F_s≥ψ(h) 无认证，结论链不闭合。",
+  "条带 [2/3, h_q+ε0] 的静态侧下界：现有认证族仅覆盖 h∈[0.82,1.00]（R9 静态对偶 II 档）与单点 1.72；轨道先验在 2/3 转负；数值 LP 探针（probe_prior_lp.py，非证书）在 h=0.667/0.669/0.675 的最优先验值已低于 ψ（−5e-6/−3.3e-5/−3.88e-4）。",
+  "M 槽解析下限 (4h−1)/3 随 hmax 增大；L_M 不进 c_proof，仅核验 margin_B。",
+  "uv 槽整段一致界 L_uv；分段局部 L(h) 证书未做（与先验窗障碍正交）。"
+ ],
+ "checks": [
+  {
+   "name": "[已证] 复用 R7：B_identity_psi_minus_Phi",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：f_square_decomposition",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：D_orbit_eq_G",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：gprime_decreasing_on_[1/2,1]",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：逐点恒等式 E_6=Φ+D · A_M<=1/2_R0=0",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：逐点恒等式 E_6=Φ+D · k=1_R0=2r1-1",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：逐点恒等式 E_6=Φ+D · k=2_R0=2r2-1",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：逐点恒等式 E_6=Φ+D · k=3_R0=2r3-1",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] 复用 R7：引理 M≤h",
+   "PASS": true,
+   "detail": ""
+  },
+  {
+   "name": "[已证] R9 复算对账 eps0_1/100",
+   "PASS": true,
+   "detail": "D_U=19/192 L_M=407/768 L_uv=3193/12288 (3.0s)"
+  },
+  {
+   "name": "[已证] R9 复算对账 eps0_1/50",
+   "PASS": true,
+   "detail": "D_U=19/192 L_M=36037/65536 L_uv=829/3072 (2.2s)"
+  },
+  {
+   "name": "[已证] R9 复算对账 eps0_1/30",
+   "PASS": true,
+   "detail": "D_U=19/192 L_M=1751/3072 L_uv=829/3072 (2.3s)"
+  },
+  {
+   "name": "[已证] hmax=3333/5000 ≥ h_q+ε0",
+   "PASS": true,
+   "detail": "hmax−(h_q+ε0)=25621/60000 - sqrt(105)/24"
+  },
+  {
+   "name": "[已证] h_q+ε0 < 2/3（R6 静态先验窗覆盖，结论链可用）",
+   "PASS": true,
+   "detail": "h_q+ε0=0.666540 slack=0.000127"
+  },
+  {
+   "name": "[已证] B&B 闭合：D_U^*",
+   "PASS": true,
+   "detail": "D_U^*=19/192≈0.098958 boxes=41"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_M^*（M 槽）",
+   "PASS": true,
+   "detail": "L_M^*=1751/3072≈0.569987 boxes=514"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_uv^*（uv 槽）",
+   "PASS": true,
+   "detail": "L_uv^*=829/3072≈0.269857 boxes=1142"
+  },
+  {
+   "name": "[已证] c_proof=κ1²/(18 L_uv²)>0",
+   "PASS": true,
+   "detail": "α*=0.579058 c_proof=0.109881"
+  },
+  {
+   "name": "[已证] 主证书 c_proof ≥ 0.1",
+   "PASS": true,
+   "detail": "c_proof=18350080/166999563≈0.109881"
+  },
+  {
+   "name": "[已证] chamber A 余量 m0−αε0D_U>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_A=0.220042"
+  },
+  {
+   "name": "[已证] chamber B 系数 g'(hmax)−αε0L_M>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_B=1.545375"
+  },
+  {
+   "name": "[已证] w=αΔ≤αε0<1（混合权合法）",
+   "PASS": true,
+   "detail": "w_max=1.8096e-02"
+  },
+  {
+   "name": "[已证] hmax=333/500 ≥ h_q+ε0",
+   "PASS": true,
+   "detail": "hmax−(h_q+ε0)=4701/11000 - sqrt(105)/24"
+  },
+  {
+   "name": "[已证] h_q+ε0 < 2/3（R6 静态先验窗覆盖，结论链可用）",
+   "PASS": true,
+   "detail": "h_q+ε0=0.665593 slack=0.001074"
+  },
+  {
+   "name": "[已证] B&B 闭合：D_U^*",
+   "PASS": true,
+   "detail": "D_U^*=19/192≈0.098958 boxes=41"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_M^*（M 槽）",
+   "PASS": true,
+   "detail": "L_M^*=1751/3072≈0.569987 boxes=514"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_uv^*（uv 槽）",
+   "PASS": true,
+   "detail": "L_uv^*=829/3072≈0.269857 boxes=1142"
+  },
+  {
+   "name": "[已证] c_proof=κ1²/(18 L_uv²)>0",
+   "PASS": true,
+   "detail": "α*=0.579058 c_proof=0.109881"
+  },
+  {
+   "name": "[已证] chamber A 余量 m0−αε0D_U>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_A=0.220096"
+  },
+  {
+   "name": "[已证] chamber B 系数 g'(hmax)−αε0L_M>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_B=1.546886"
+  },
+  {
+   "name": "[已证] w=αΔ≤αε0<1（混合权合法）",
+   "PASS": true,
+   "detail": "w_max=1.7547e-02"
+  },
+  {
+   "name": "[已证] hmax=333/500 ≥ h_q+ε0",
+   "PASS": true,
+   "detail": "hmax−(h_q+ε0)=21841/51000 - sqrt(105)/24"
+  },
+  {
+   "name": "[已证] h_q+ε0 < 2/3（R6 静态先验窗覆盖，结论链可用）",
+   "PASS": true,
+   "detail": "h_q+ε0=0.664701 slack=0.001965"
+  },
+  {
+   "name": "[已证] B&B 闭合：D_U^*",
+   "PASS": true,
+   "detail": "D_U^*=19/192≈0.098958 boxes=41"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_M^*（M 槽）",
+   "PASS": true,
+   "detail": "L_M^*=1751/3072≈0.569987 boxes=514"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_uv^*（uv 槽）",
+   "PASS": true,
+   "detail": "L_uv^*=829/3072≈0.269857 boxes=1142"
+  },
+  {
+   "name": "[已证] c_proof=κ1²/(18 L_uv²)>0",
+   "PASS": true,
+   "detail": "α*=0.579058 c_proof=0.109881"
+  },
+  {
+   "name": "[已证] chamber A 余量 m0−αε0D_U>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_A=0.220147"
+  },
+  {
+   "name": "[已证] chamber B 系数 g'(hmax)−αε0L_M>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_B=1.547180"
+  },
+  {
+   "name": "[已证] w=αΔ≤αε0<1（混合权合法）",
+   "PASS": true,
+   "detail": "w_max=1.7031e-02"
+  },
+  {
+   "name": "[已证] hmax=167/250 ≥ h_q+ε0",
+   "PASS": true,
+   "detail": "hmax−(h_q+ε0)=39749/93000 - sqrt(105)/24"
+  },
+  {
+   "name": "[未闭合] h_q+ε0 ≥ 2/3（先验窗不覆盖，B&B 界不进结论链）",
+   "PASS": true,
+   "detail": "h_q+ε0=0.667548 slack=-0.000881"
+  },
+  {
+   "name": "[已证] B&B 闭合：D_U^*",
+   "PASS": true,
+   "detail": "D_U^*=19/192≈0.098958 boxes=41"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_M^*（M 槽）",
+   "PASS": true,
+   "detail": "L_M^*=1751/3072≈0.569987 boxes=536"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_uv^*（uv 槽）",
+   "PASS": true,
+   "detail": "L_uv^*=829/3072≈0.269857 boxes=1142"
+  },
+  {
+   "name": "[已证] c_proof=κ1²/(18 L_uv²)>0",
+   "PASS": true,
+   "detail": "α*=0.579058 c_proof=0.109881"
+  },
+  {
+   "name": "[已证] chamber A 余量 m0−αε0D_U>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_A=0.219984"
+  },
+  {
+   "name": "[已证] chamber B 系数 g'(hmax)−αε0L_M>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_B=1.542238"
+  },
+  {
+   "name": "[已证] w=αΔ≤αε0<1（混合权合法）",
+   "PASS": true,
+   "detail": "w_max=1.8679e-02"
+  },
+  {
+   "name": "[已证] hmax=669/1000 ≥ h_q+ε0",
+   "PASS": true,
+   "detail": "hmax−(h_q+ε0)=641/1500 - sqrt(105)/24"
+  },
+  {
+   "name": "[未闭合] h_q+ε0 ≥ 2/3（先验窗不覆盖，B&B 界不进结论链）",
+   "PASS": true,
+   "detail": "h_q+ε0=0.668623 slack=-0.001956"
+  },
+  {
+   "name": "[已证] B&B 闭合：D_U^*",
+   "PASS": true,
+   "detail": "D_U^*=19/192≈0.098958 boxes=41"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_M^*（M 槽）",
+   "PASS": true,
+   "detail": "L_M^*=1751/3072≈0.569987 boxes=536"
+  },
+  {
+   "name": "[已证] B&B 闭合：L_uv^*（uv 槽）",
+   "PASS": true,
+   "detail": "L_uv^*=829/3072≈0.269857 boxes=1142"
+  },
+  {
+   "name": "[已证] c_proof=κ1²/(18 L_uv²)>0",
+   "PASS": true,
+   "detail": "α*=0.579058 c_proof=0.109881"
+  },
+  {
+   "name": "[已证] chamber A 余量 m0−αε0D_U>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_A=0.219922"
+  },
+  {
+   "name": "[已证] chamber B 系数 g'(hmax)−αε0L_M>0（精确符号）",
+   "PASS": true,
+   "detail": "margin_B=1.539876"
+  },
+  {
+   "name": "[已证] w=αΔ≤αε0<1（混合权合法）",
+   "PASS": true,
+   "detail": "w_max=1.9302e-02"
+  },
+  {
+   "name": "[已证] 先验窗解析天花板 ε0 ≤ 2/3−h_q=(11−√105)/24",
+   "PASS": true,
+   "detail": "≈0.031377"
+  }
+ ]
+}

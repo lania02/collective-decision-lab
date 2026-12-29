@@ -1,0 +1,63 @@
+{
+ "all_pass": true,
+ "mod_p": 163,
+ "coordinates": [
+  "V",
+  "xA",
+  "s",
+  "m",
+  "n",
+  "lam"
+ ],
+ "rows": {
+  "V": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  },
+  "xA": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  },
+  "s": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  },
+  "m": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  },
+  "n": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  },
+  "lam": {
+   "degree_43_positive_leading": true,
+   "primitive": true,
+   "vanishes_mod_Pt": true,
+   "mod_163_degree_43": true,
+   "mod_163_irreducible": true,
+   "pass": true
+  }
+ },
+ "elapsed_s": 42.06
+}

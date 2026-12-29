@@ -1,0 +1,72 @@
+{
+ "degree": 43,
+ "coordinates": [
+  "V",
+  "xA",
+  "s",
+  "m",
+  "n",
+  "lam"
+ ],
+ "elapsed_s": 151.15,
+ "all_verify_m_of_P_mod_Pt_zero": true,
+ "all_degree_43": true,
+ "all_primitive": true,
+ "all_mod_p_irreducible": true,
+ "by_name": {
+  "V": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    40,
+    76
+   ],
+   "polynomial_sha256": "afd8d7560eb767c9ed5d557410d577d0b3273f4bb41c0bde499289eee0dc43f7",
+   "resultant_seconds": 142.939
+  },
+  "xA": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    19,
+    33
+   ],
+   "polynomial_sha256": "687eaeb69572accef0558d00380f67f77d398c9c4f963314d6cc46873e106a6c",
+   "resultant_seconds": 136.64
+  },
+  "s": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    23,
+    31
+   ],
+   "polynomial_sha256": "eeeeb035d69843b0a06622833de60148e26a293de01dac731902ae11277be9a4",
+   "resultant_seconds": 137.972
+  },
+  "m": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    9,
+    42
+   ],
+   "polynomial_sha256": "3536c909ba54d5b290513fa78667ec620d75620f6dad769e344a7a8e67f2e60d",
+   "resultant_seconds": 141.301
+  },
+  "n": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    10,
+    42
+   ],
+   "polynomial_sha256": "58a71163683d2f9f495173fc67d14412c0c4c78cc3d48048023abbca403a5296",
+   "resultant_seconds": 141.486
+  },
+  "lam": {
+   "mod_p_irreducible": 163,
+   "coefficient_digits": [
+    27,
+    62
+   ],
+   "polynomial_sha256": "36bc8c8df0797db1d3808e9c9df76fe77b5a09711c0e24544fcfdd90ea9580e5",
+   "resultant_seconds": 149.927
+  }
+ }
+}

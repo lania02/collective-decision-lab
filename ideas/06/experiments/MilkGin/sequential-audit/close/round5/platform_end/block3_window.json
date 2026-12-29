@@ -1,0 +1,99 @@
+{
+ "window_h": "[h*, 5/8]",
+ "window_kappa": "[1+h*, 13/8]",
+ "certified_interval_h": "[6021/10000, 5/8] (H_STAR_LO=0.6021 < h*=0.6021479774529241)",
+ "psi_poly": [
+  "-79/81",
+  "2",
+  "1/3",
+  "-2/3"
+ ],
+ "n_pure_strategies": 960,
+ "n_distinct_polys": 83,
+ "all_gap_nonneg": true,
+ "zero_gap_strategies": [
+  {
+   "poly": [
+    "0"
+   ],
+   "min_sign": 0,
+   "min": "0",
+   "min_float": 0.0,
+   "g(lo)": "0",
+   "g(hi)": "0",
+   "roots_in_window": 0,
+   "n_examples": 3,
+   "example": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "exceptions_gpsi": [
+  {
+   "poly": [
+    "-2/81",
+    "0",
+    "-1/3",
+    "2/3"
+   ],
+   "min_sign": -1,
+   "min": "-628958953/40500000000000",
+   "min_float": -1.5529850691358024e-05,
+   "g(lo)": "-628958953/40500000000000",
+   "g(hi)": "163/20736",
+   "roots_in_window": 1,
+   "n_examples": 6,
+   "example": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "note": "−gψ：h≥h* 时 ≥0（gψ 单调降、h* 处为 0）",
+   "g(h*_hi)": "85271437/5062500000000",
+   "roots_in_(h*_hi,5/8)": 0
+  }
+ ],
+ "worst_gap_normal": {
+  "poly": [
+   "1/27",
+   "5/27",
+   "-7/9",
+   "2/3"
+  ],
+  "min_sign": 1,
+  "min": "3/256",
+  "min_float": 0.01171875,
+  "g(lo)": "163227220349/13500000000000",
+  "g(hi)": "3/256",
+  "roots_in_window": 0,
+  "n_examples": 6,
+  "example": [
+   [
+    "0",
+    "1"
+   ],
+   [
+    "0",
+    "0",
+    "1",
+    "0"
+   ]
+  ]
+ },
+ "failures": [],
+ "note": "gap'_s=E_s−ψ；非负 ⟹ min_s E_s/c ≥ ψ(h)；ψ 类策略恒等 0 ⟹ min=ψ(h)。"
+}

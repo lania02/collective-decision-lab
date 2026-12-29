@@ -1,0 +1,13 @@
+{
+ "max_boxes": 1000,
+ "ok": false,
+ "nsplit": 1000,
+ "nleaf": 139,
+ "worst_hi": "0.30864197530864196",
+ "psi": "25/81",
+ "margin": null,
+ "open_boxes": 47,
+ "status": "未在盒上限内闭合；等式点邻域 Taylor3 外包络在活跃世界附近余量 ≈0，盒分裂无法把外包络压到 ψ 以下；全域 sup≤25/81 仍需 KKT 活跃集精确分类。",
+ "elapsed_s": 4703.96,
+ "note": "对角纯支计划 wd=1/3, wp=0；目标非严格 sup f ≤ 25/81（F 单位）。若 ok=False，全域上界仍未闭合，需 KKT 活跃集精确分类（见 RESULT.md 缺口）。"
+}

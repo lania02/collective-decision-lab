@@ -1,0 +1,20 @@
+{
+ "all_EQ_zero": true,
+ "EQ_zero": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "poly_degrees_in_t": {
+  "xA": 42,
+  "s": 42,
+  "m": 42,
+  "n": 42,
+  "lam": 42
+ },
+ "all_degree_42_nonconstant": true,
+ "elapsed_s": 9.16
+}

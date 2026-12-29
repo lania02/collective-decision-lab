@@ -1,0 +1,464 @@
+{
+ "round": "R20",
+ "title": "legacy ivutil even-power fix and R8-R12 historical certificate recertification",
+ "date": "2026-12-30",
+ "fix": {
+  "file": "close/round8/static_dual_analytic/ivutil.py",
+  "method": "IV.__pow__",
+  "bug": "even powers on intervals crossing zero omitted 0 (IV(-1,1)**2 was [1,1])",
+  "patch": "evaluate lo**n, hi**n and append 0 when n even and lo<=0<=hi; take min/max"
+ },
+ "unit_tests": {
+  "n": 16,
+  "n_fail": 0,
+  "all_ok": true,
+  "details": [
+   {
+    "name": "cross zero square",
+    "lo": "-1",
+    "hi": "1",
+    "n": 2,
+    "got": [
+     "0",
+     "1"
+    ],
+    "want": [
+     "0",
+     "1"
+    ],
+    "ok": true
+   },
+   {
+    "name": "cross zero asymmetric square",
+    "lo": "-2",
+    "hi": "1",
+    "n": 2,
+    "got": [
+     "0",
+     "4"
+    ],
+    "want": [
+     "0",
+     "4"
+    ],
+    "ok": true
+   },
+   {
+    "name": "negative-only square",
+    "lo": "-3",
+    "hi": "-2",
+    "n": 2,
+    "got": [
+     "4",
+     "9"
+    ],
+    "want": [
+     "4",
+     "9"
+    ],
+    "ok": true
+   },
+   {
+    "name": "positive quartic",
+    "lo": "2",
+    "hi": "3",
+    "n": 4,
+    "got": [
+     "16",
+     "81"
+    ],
+    "want": [
+     "16",
+     "81"
+    ],
+    "ok": true
+   },
+   {
+    "name": "cross zero quartic",
+    "lo": "-1",
+    "hi": "2",
+    "n": 4,
+    "got": [
+     "0",
+     "16"
+    ],
+    "want": [
+     "0",
+     "16"
+    ],
+    "ok": true
+   },
+   {
+    "name": "cross zero cube",
+    "lo": "-1",
+    "hi": "1",
+    "n": 3,
+    "got": [
+     "-1",
+     "1"
+    ],
+    "want": [
+     "-1",
+     "1"
+    ],
+    "ok": true
+   },
+   {
+    "name": "negative cube",
+    "lo": "-2",
+    "hi": "-1",
+    "n": 3,
+    "got": [
+     "-8",
+     "-1"
+    ],
+    "want": [
+     "-8",
+     "-1"
+    ],
+    "ok": true
+   },
+   {
+    "name": "zero power",
+    "lo": "-2",
+    "hi": "3",
+    "n": 0,
+    "got": [
+     "1",
+     "1"
+    ],
+    "want": [
+     "1",
+     "1"
+    ],
+    "ok": true
+   },
+   {
+    "name": "degenerate zero square",
+    "lo": "0",
+    "hi": "0",
+    "n": 2,
+    "got": [
+     "0",
+     "0"
+    ],
+    "want": [
+     "0",
+     "0"
+    ],
+    "ok": true
+   },
+   {
+    "name": "rational cross zero square",
+    "lo": "-1/2",
+    "hi": "3/2",
+    "n": 2,
+    "got": [
+     "0",
+     "9/4"
+    ],
+    "want": [
+     "0",
+     "9/4"
+    ],
+    "ok": true
+   },
+   {
+    "name": "rational negative square",
+    "lo": "-5/3",
+    "hi": "-1/2",
+    "n": 2,
+    "got": [
+     "1/4",
+     "25/9"
+    ],
+    "want": [
+     "1/4",
+     "25/9"
+    ],
+    "ok": true
+   },
+   {
+    "name": "rational positive square",
+    "lo": "1/2",
+    "hi": "5/3",
+    "n": 2,
+    "got": [
+     "1/4",
+     "25/9"
+    ],
+    "want": [
+     "1/4",
+     "25/9"
+    ],
+    "ok": true
+   },
+   {
+    "name": "wide cross zero sixth",
+    "lo": "-2",
+    "hi": "1",
+    "n": 6,
+    "got": [
+     "0",
+     "64"
+    ],
+    "want": [
+     "0",
+     "64"
+    ],
+    "ok": true
+   },
+   {
+    "name": "iev (x-1)^2 on [-1,3]",
+    "got": [
+     "0",
+     "4"
+    ],
+    "want": [
+     "0",
+     "4"
+    ],
+    "ok": true
+   },
+   {
+    "name": "iev x^2 on [-1,2]",
+    "got": [
+     "0",
+     "4"
+    ],
+    "want": [
+     "0",
+     "4"
+    ],
+    "ok": true
+   },
+   {
+    "name": "iev (x^2-1)^2 on [-2,2]",
+    "got": [
+     "0",
+     "9"
+    ],
+    "want": [
+     "0",
+     "9"
+    ],
+    "ok": true
+   }
+  ],
+  "failures": []
+ },
+ "r8": {
+  "krawczyk_points": 7,
+  "krawczyk_ok": true,
+  "krawczyk_details": [
+   {
+    "regime": "I",
+    "h": "0.72",
+    "point_inclusion": true,
+    "interval_inclusion": null
+   },
+   {
+    "regime": "I",
+    "h": "0.75",
+    "point_inclusion": true,
+    "interval_inclusion": null
+   },
+   {
+    "regime": "I",
+    "h": "0.76",
+    "point_inclusion": true,
+    "interval_inclusion": null
+   },
+   {
+    "regime": "II",
+    "h": "0.8",
+    "point_inclusion": true,
+    "interval_inclusion": true
+   },
+   {
+    "regime": "II",
+    "h": "0.85",
+    "point_inclusion": true,
+    "interval_inclusion": true
+   },
+   {
+    "regime": "II",
+    "h": "0.9",
+    "point_inclusion": true,
+    "interval_inclusion": true
+   },
+   {
+    "regime": "II",
+    "h": "1.0",
+    "point_inclusion": true,
+    "interval_inclusion": true
+   }
+  ],
+  "cert_e_rows": 7,
+  "cert_e_ok": true,
+  "cert_e_details": [
+   {
+    "regime": "I",
+    "h": "0.72",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.003925629180828394,
+    "min_slack_stored": -0.003925629180828394,
+    "median_slack": 0.1772695946605652,
+    "median_slack_stored": 0.1772695946605652,
+    "ok": true
+   },
+   {
+    "regime": "I",
+    "h": "0.75",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.022331890521816555,
+    "min_slack_stored": -0.022331890521816555,
+    "median_slack": 0.15953563791526776,
+    "median_slack_stored": 0.15953563791526776,
+    "ok": true
+   },
+   {
+    "regime": "I",
+    "h": "0.76",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.02654810595480439,
+    "min_slack_stored": -0.02654810595480439,
+    "median_slack": 0.15237113747458508,
+    "median_slack_stored": 0.15237113747458508,
+    "ok": true
+   },
+   {
+    "regime": "II",
+    "h": "0.8",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.02645542908409454,
+    "min_slack_stored": -0.02645542908409454,
+    "median_slack": 0.21975971461783728,
+    "median_slack_stored": 0.21975971461783728,
+    "ok": true
+   },
+   {
+    "regime": "II",
+    "h": "0.85",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.026904319467231597,
+    "min_slack_stored": -0.026904319467231597,
+    "median_slack": 0.255125325817644,
+    "median_slack_stored": 0.255125325817644,
+    "ok": true
+   },
+   {
+    "regime": "II",
+    "h": "0.9",
+    "n_slack": 945,
+    "n_slack_stored": 945,
+    "min_slack": -0.028987508528880157,
+    "min_slack_stored": -0.028987508528880157,
+    "median_slack": 0.28847661358882104,
+    "median_slack_stored": 0.28847661358882104,
+    "ok": true
+   },
+   {
+    "regime": "II",
+    "h": "1.0",
+    "n_slack": 942,
+    "n_slack_stored": 942,
+    "min_slack": -0.03339978092426704,
+    "min_slack_stored": -0.03339978092426704,
+    "median_slack": 0.3485616669871442,
+    "median_slack_stored": 0.3485616669871442,
+    "ok": true
+   }
+  ]
+ },
+ "r11_switch": {
+  "rows": 50,
+  "stored_true": 15,
+  "computed_true": 15,
+  "n_flips": 0,
+  "flips": [],
+  "all_match": true
+ },
+ "r12_switch": {
+  "rows": 147,
+  "stored_true": 39,
+  "computed_true": 39,
+  "n_flips": 0,
+  "flips": [],
+  "bracket": {
+   "kkt_inc_first": "1.7000",
+   "kkt_fine_inc_first": "1.6975",
+   "kkt_vfine_inc_first": "1.6965"
+  },
+  "all_match": true
+ },
+ "r12_flipped_old_true_to_false": [
+  [
+   "1.6968",
+   "kkt_vfine"
+  ],
+  [
+   "1.6973",
+   "kkt_fine"
+  ],
+  [
+   "1.6973",
+   "kkt_vfine"
+  ],
+  [
+   "1.6978",
+   "kkt_vfine"
+  ],
+  [
+   "1.6983",
+   "kkt_vfine"
+  ],
+  [
+   "1.6988",
+   "kkt_vfine"
+  ],
+  [
+   "1.6993",
+   "kkt_vfine"
+  ],
+  [
+   "1.6998",
+   "kkt"
+  ],
+  [
+   "1.6998",
+   "kkt_vfine"
+  ],
+  [
+   "1.7003",
+   "kkt"
+  ],
+  [
+   "1.7003",
+   "kkt_vfine"
+  ],
+  [
+   "1.7008",
+   "kkt_vfine"
+  ],
+  [
+   "1.7013",
+   "kkt_vfine"
+  ],
+  [
+   "1.7018",
+   "kkt_vfine"
+  ]
+ ],
+ "full_recompute_evidence": {
+  "R9": "check_r9.py --recompute: PASS II 19 centers; all 29 coverage rows re-evaluated, 0 boolean/L0 diffs",
+  "R10": "check_r10.py --recompute: PASS 3 closed segments (4+4+19=27 centers); 4 LB-only centers rerun ok",
+  "R11": "check_r11.py --recompute: PASS 3 closed segments (13+8+23=44 centers); LP-only h=0.8 remains OPEN",
+  "R12": "check_r12.py --recompute: PASS 3 closed segments (13+8+27=48 centers); switch entry 14 inclusion flags corrected"
+ }
+}

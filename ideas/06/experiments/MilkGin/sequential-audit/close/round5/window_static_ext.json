@@ -1,0 +1,64 @@
+{
+ "window_h": "[h*, h_q]",
+ "h_q": 0.6352896152483166,
+ "certified_rational_interval": [
+  "602147/1000000",
+  "6353/10000"
+ ],
+ "contains_interval": "LO < h* (0.6021479774) < h_q (0.6352896152) < HI",
+ "psi_poly": "2h-1 + h^2(1-2h)/3 + 2/81",
+ "n_pure_strategies": 960,
+ "n_distinct_polys": 83,
+ "n_zero_gap": 1,
+ "exceptions_gpsi": [
+  {
+   "poly": [
+    "-2/81",
+    "0",
+    "-1/3",
+    "2/3"
+   ],
+   "g(h*_hi)": "85271437/5062500000000",
+   "roots_in_(h*_hi,HI)": 0,
+   "ok": true
+  }
+ ],
+ "tightest_nonzero": [
+  {
+   "poly": [
+    "1/27",
+    "5/27",
+    "-7/9",
+    "2/3"
+   ],
+   "min_sign": 1,
+   "min": "0.011701170569896481",
+   "n_examples": 6
+  },
+  {
+   "poly": [
+    "8/81",
+    "10/27",
+    "-11/9",
+    "2/3"
+   ],
+   "min_sign": 1,
+   "min": "0.01170602882417284",
+   "n_examples": 3
+  },
+  {
+   "poly": [
+    "-1/81",
+    "4/27",
+    "-5/9",
+    "2/3"
+   ],
+   "min_sign": 1,
+   "min": "0.020978767852082077",
+   "n_examples": 6
+  }
+ ],
+ "failures": [],
+ "PASS": true,
+ "note": "静态 960 纯策略 gap'=E_s−ψ 在 [LO,HI] 全非负（精确 min_on_exact）；ψ 策略（block2）给上界 sup Φ=ψ(h) ⟹ F_s(h)=ψ(h) 于 [h*,h_q]。"
+}

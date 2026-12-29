@@ -1,0 +1,39 @@
+{
+ "rows": [
+  {
+   "h": "27/40",
+   "h_f": 0.675,
+   "psi": 0.32153510802469143,
+   "best_u": "1/2",
+   "best_v": "1/2",
+   "grid_sup_c": 0.5,
+   "psi_minus_grid": -0.17846489197530857,
+   "beats_psi_grid": false,
+   "bnb_closed": false,
+   "bnb_boxes": 0,
+   "bnb_depth": null,
+   "bnb_leaf_c": null,
+   "psi_minus_leaf": null,
+   "target_c": "579226157074613/9007199254740992",
+   "bnb_skipped": true
+  },
+  {
+   "h": "17/25",
+   "h_f": 0.68,
+   "psi": 0.3292033580246914,
+   "best_u": "1/2",
+   "best_v": "1/2",
+   "grid_sup_c": 0.5,
+   "psi_minus_grid": -0.17079664197530858,
+   "beats_psi_grid": false,
+   "bnb_closed": false,
+   "bnb_boxes": 0,
+   "bnb_depth": null,
+   "bnb_leaf_c": null,
+   "psi_minus_leaf": null,
+   "target_c": "1186080096423293/18014398509481984",
+   "bnb_skipped": true
+  }
+ ],
+ "note": "2 参数对称族；R6 witness 10 参数族数值括号 κ∈(1.675,1.68)；本族未在 0.68 取得严格上界 <ψ 则严格交叉点证书仍 OPEN。"
+}

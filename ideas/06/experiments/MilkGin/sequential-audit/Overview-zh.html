@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>方向 06 延伸：有限真值审计与最优顺序决策 — 结论性短稿（v12，含 R5–R20）</title><style>
+@page { size: A4; margin: 17mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "SimSun", "Noto Serif CJK SC", serif;
+       font-size: 10.5pt; line-height: 1.62; color: #111; max-width: none; margin: 0; }
+h1 { font-size: 19pt; line-height: 1.3; margin: 0 0 10pt; text-align: center; }
+h2 { font-size: 13.5pt; margin: 16pt 0 6pt; border-bottom: 1px solid #999; padding-bottom: 3pt; }
+h3 { font-size: 11.8pt; margin: 12pt 0 4pt; }
+h4 { font-size: 10.8pt; margin: 9pt 0 3pt; }
+p { margin: 4pt 0; text-align: justify; }
+ul, ol { margin: 4pt 0 5pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+code { font-family: "Consolas", "Courier New", monospace; font-size: 9.2pt; background: #f2f2f2; padding: 0 2pt; }
+pre { font-family: "Consolas", "Courier New", monospace; font-size: 8.8pt; background: #f6f6f6;
+      border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 9pt; font-size: 8.3pt; line-height: 1.42; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.5pt solid #888; padding: 2.5pt 3.5pt; vertical-align: top; text-align: left; word-break: break-word; }
+th { background: #eeeeee; font-weight: 600; }
+hr { border: none; border-top: 0.5pt solid #999; margin: 12pt 0; }
+.formula { font-family: "Cambria Math", "STIX Two Math", "Consolas", serif; text-align: center;
+           margin: 6pt 0; padding: 4pt; background: #fafafa; border-left: 2pt solid #bbb; font-size: 10pt; }
+blockquote { margin: 6pt 12pt; padding: 3pt 8pt; border-left: 2pt solid #999; color: #333; }
+</style></head><body><h1>方向 06 延伸：有限真值审计与最优顺序决策 — 结论性短稿（v12，含 R5–R20）</h1>
+<p>（模型：3 位评委、三类分歧各 c=1/5、floor 3/5、可购买 2 次真实标签；静态 = 先定审计类对，顺序 = 先审一类再按结果选第二类。完整证明与证书入口见 <code>PAPER.md</code>、<code>REPORT.md</code>、<code>REPRODUCE.md</code>。）</p>
+<h2>0 结论</h2>
+<table><thead><tr><th>量</th><th>值</th><th>状态</th></tr></thead><tbody><tr><td>静态两次审计 V_static</td><td><strong>0.0957432390604</strong></td><td>闭式 + 双侧证书夹逼 [0.0957432356, 0.0957434]，gap 1.64e-7；极小多项式次数 9（[已证]）</td></tr><tr><td>顺序两次审计 V_seq</td><td><strong>0.08262262</strong></td><td>严格双边界 [0.08262261563, 0.08262339847]，gap 7.83e-7；3 参族上界 0.0826226687</td></tr><tr><td>顺序优势</td><td><strong>≈1.3121 个百分点</strong></td><td>[1.31198, 1.31208] pp</td></tr><tr><td>平台区间（gap=0）</td><td>κ∈[3/2, 1+h*]，1+h*=1.602147977452924…</td><td>[已证]（R5）</td></tr><tr><td>ψ 窗口（F_s=F_q=cψ(h)）</td><td>κ∈[1+h*, 1+h_q]，h_q=(5+√105)/24≈0.6352896152483166</td><td>[已证]（R5）</td></tr><tr><td><strong>κ</strong>*</td><td><strong>κ* = 1+h_q ≈ 1.6352896152483166</strong></td><td>[已证]（R5+R7–R12）；Δ∈(0,1/100] 时 gap_F ≥ 0.118510·Δ²；ε0=1/32 时 ≥0.109881·Δ²；R18 分段固定先验（80 段）另证 <strong>ε0=1/28</strong> 局部 gap&gt;0（不依赖 F_s≥ψ，最小精确余量 9.3625e-8）</td></tr><tr><td>静态 ψ 窗口右端</td><td><strong>精确右端 κ=5/3（h=2/3）；静态 ψ 窗口为 κ∈[1+h*, 5/3]</strong>；对 κ∈(5/3,2] 有 F_s&lt;cψ(h)；R12c 显式 STRICT 证书（1.66683–1.6685）为冗余复核</td><td><strong>[已证]</strong>（R5/R6 + R12b + R12d）</td></tr><tr><td>h=2/3 交叉点（κ=5/3）</td><td><strong>F_s(5/3)=25/81</strong>（F 单位）=5/81（acc 单位）</td><td>[已证]（R12b 解析上界 + R12 对偶下界）</td></tr><tr><td>一般 κ 静态对偶</td><td>R12 连续段 <strong>κ∈[1.70, 2.00]</strong>，48 中心，F_s≥0.34521（F 单位；R17 审计确认连续下界来自固定先验腔室检查 + 策略区间枚举，Krawczyk 仅为中心点根认证）；<strong>R16 过渡带 κ∈[5/3,1.70]</strong> 单一轨道先验给 <strong>F_s(h)≥5543/18000≈0.307944</strong>；<strong>R17 整段单先验 <code>t=1/3</code></strong> 在 <strong>κ∈[5/3,2.00]</strong> 一步给统一严格下界 <strong>F_s(h)≥49/162≈0.302469</strong>（不使用 Krawczyk）；<strong>R19 严格括号</strong> κ_entry∈[1.6957,1.6958]、κ_switch,1∈[1.7587,1.7589]、混合核心段 [1.7589,1.7961]（30 叶逐盒 Krawczyk + 权重）、κ_switch,2∈[1.7961,1.7963]；960 策略精确分 89 类，混合活动集恒 18 条，942 条非活动策略全盒严格高于混合值（最小下界 147374420561/250000000000000）</td><td>[已证]（R12+R16+R17+R19）；逐盒局部证书，不声称跨盒全局唯一连续分支</td></tr><tr><td>V_seq(2) 代数</td><td>t*, s*, V*, xA*, m*, n*, λ* 全部 43 次代数数；<strong>V*=R(t*)∈Q(t*)，deg(V*)=43</strong>；R14 证 <strong>s*=S(t*), xA*=XA(t*), m*=M(t*), n*=N(t*), λ*=Λ(t*) 均在 K=Q(t*)</strong>，且各生成域相等；f(t*,V)=(V−R)Q5 为 1+5 分解；R15 展开六个 43 次本原整系数极小多项式，<code>m_y(P_y(t))≡0 mod Pt</code> 且 mod 163 不可约；V_seq=0.0826226658548702 acc</td><td><strong>[已证]（R13+R14+R15）</strong>；系数见 <code>minpoly_{V,xA,s,m,n,lam}.{json,txt}</code>；R11 的 V∉Q(t*) / V∉Q(s*) / xA∉Q(t*) 三条结论全部被反例推翻</td></tr></tbody></table>
+<h2>1 模型（冻结口径）</h2>
+<ul><li>世界 <code>r=(r1,r2,r3)∈[0,1]^3</code>；类 k = 评委 k 为少数派的题，概率 c；一致类 1−3c 无悔损。</li><li><code>acc_MAJ = 1−c(r1+r2+r3)</code>，<code>acc_i = 1−c+c(r_i−r_j−r_l)</code>；动作 {MAJ,J1,J2,J3}；<code>R(r,a) = max_a&#x27; acc − acc_a</code>；<code>d_0=r1+r2+r3</code>，<code>d_i=1−r_i+r_j+r_l</code>，可行域 <code>max_i d_i≤κ</code>，<code>h=κ−1</code>。</li><li>审计：指定类 k → Bernoulli(r_k) 样本；静态设计是类对分布，顺序第二类可依赖 (k1,x1)。</li><li>F 单位悔损 F=V/c；ψ(h)=2h−1+h²(1−2h)/3+2/81。</li></ul>
+<h2>2 静态</h2>
+<p><strong>闭式（对偶 4 世界族）</strong> 取 <code>u=1−p, g(q)=(1−q)²(1−2q), f(u)=u(4−u−2u²)/5</code>：</p>
+<pre>V_static = max_{u,q}  [ g(q)·f(u) + u²(1−2q)(2q−q²)/5 ] / (3g(q)+u²)</pre>
+<p>最优 <code>(u*,q*) ≈ (0.606516845, 0.017056909)</code>，得 0.0957432390604。</p>
+<p><strong>最优对称策略</strong>：均匀抽异类对 <code>{i,j}</code>（k=第三类）：<code>(1,0)→J_i</code>；<code>(0,1)→J_j</code>；<code>(1,1)→½(J_i+J_j)</code>；<code>(0,0)→q_s·MAJ+(1−q_s)·J_k</code>，<strong>q_s ≈ 0.52203284</strong>。</p>
+<p><strong>对照值</strong>：不审计 0.2；固定单对 (0,1) 0.1339；同类对 (k,k) 0.2；均匀随机二抽 0.0976；最优 0.095743。</p>
+<p><strong>证书</strong>（<code>static/</code>）：下界 = 4 个有理世界 + 有理权、Fraction 枚举 → <code>L=0.0957432356</code>；上界 = 有理策略 q_s=52203284/10^8 + Bernstein B&amp;B 749 盒 → <code>U=0.0957434</code>。极小多项式 9 次见 <code>close/minpoly/</code>。</p>
+<h2>3 顺序</h2>
+<ul><li>LP 切平面（165 维策略）：值 ≈0.08262262；最优策略结构：根均匀 1/3；x1=1 复审同类；x1=0 改审另一类；叶子上有理权重。</li><li>严格双边界：<code>L=0.08262261563</code>（14 个有理对偶世界）、<code>U=0.08262339847</code>（Bernstein B&amp;B，1035 盒）、<code>U_cube=0.08262457670</code>；gap 7.83e-7。</li><li>驻点认证（<code>close/stat_cert</code>、<code>close/stat_cert3</code>）：Krawczyk 存在 + Hessian 负定唯一 + 全局根隔离 4 根。</li><li>顺序优势 = 1.3121 pp → [1.31198, 1.31208] pp。</li></ul>
+<h2>4 平台区间、ψ 窗口与 κ*（R5–R12）</h2>
+<ul><li>平台：κ∈[3/2, 1+h*]（h* 为 2h³−h²−2/27=0 唯一实根 0.6021479774529241…），V_static=V_seq=c(2κ−3)。</li><li>ψ 窗口：κ∈[1+h*, 1+h_q]，F_s=F_q=cψ(h)，h_q=(5+√105)/24≈0.6352896152483166。</li><li><strong>κ*=1+h_q</strong>：Δ=h−h_q∈(0,1/100] 时 gap_F ≥ c_proof·Δ²，主证书 c_proof=293601280/2477445507≈0.118510（ε0=1/50 时 0.109881）；R10 将先验窗内单位分数推进到 ε0=1/32（c_proof=18350080/166999563≈0.109881）；R18 审计 R12 路线 c 固定先验 P0 的可行域口径缺口（旧证书只按 floor=3/5 检查，P0 实际只在 h≥228/341 可行，h=2/3 缺 2/1023），随后用 80 段固定有理先验严格覆盖 [2/3,HHI28] 并把局部 gap 常数推进到 <strong>ε0=1/28</strong>（最小精确余量 9.3625e-8，不依赖 F_s≥ψ）。R12d 已证 h&gt;2/3 时 F_s&lt;ψ，故 ψ 级 F_s≥ψ 在该区域不可达，1.88e-5 不是缺口。</li><li>静态 ψ 窗口右端：<strong>精确右端 κ=5/3（h=2/3）</strong>。下界 F_s=cψ 于 κ∈[1+h*,5/3]；h=2/3 处 F_s(5/3)=25/81（对角纯支计划解析上界 + 精确对偶下界）；R12d 解析证明对每个 h∈(2/3,1] 取充分小 wp&gt;0 的 6 支撑对称混合计划有 sup_D&lt;ψ，故 κ∈(5/3,2] 严格在窗外（<code>r12_static_end_exact.py</code>）。早期数值括号与 R12c 的 1.66683–1.6685 显式 STRICT 证书现为冗余复核。</li><li>一般 κ 静态对偶：R12 连续段 [1.70,2.00]（48 中心，L0_min≈0.34521，L1_max≈0.47678&lt;ψ；Krawczyk 仅认证各中心点根，连续下界由固定可行先验腔室检查 + 960 策略区间枚举保证）；R16 过渡带 [5/3,1.70] 用固定有理轨道先验 <code>(h,3/10,3/10)</code> 三排列各权 1/3，960 策略精确区间枚举得 <strong>F_s(h)≥5543/18000≈0.307944</strong>；R17 用单先验 <code>(h,1/3,1/3)</code> 三排列各权 1/3、q=0 在整段 [5/3,2.00] 一步得 <strong>F_s(h)≥49/162≈0.302469</strong>（不使用 Krawczyk）；双边 <code>49/162≤F_s(h)≤ψ(h)</code>（h&gt;2/3 严格）。R19 给出切换点严格括号：κ_entry∈[1.6957,1.6958]、κ_switch,1∈[1.7587,1.7589]、κ_switch,2∈[1.7961,1.7963]、混合核心段 κ∈[1.7589,1.7961] 的 30 叶参数化 Krawczyk 覆盖；精确符号分类 960 策略为 89 个多项式类、混合活动集恒 18 条、非活动 942 条（85 差类）全盒严格为正（最小下界 147374420561/250000000000000）。口径为逐盒局部证书，不声称跨盒全局唯一连续分支；R19 已绕开旧 <code>ivutil</code> 的偶次幂缺陷；R20 修复旧 <code>ivutil.IV.__pow__</code> 并完成 R8–R12 历史证书重认证（R12 <code>switch_r12.json</code> 14 条入口包含标记由 true 更正为 false，首包含点 1.7000/1.6975/1.6965；R12 OPEN 口径与 R19 证书不变）。</li><li>V_seq(2)：KKT 6 元系统；t*, s* 各 43 次不可约；R13 用 p-adic Hensel 构造 <code>R(t)</code> 并严格证明 <code>V*=R(t*)∈Q(t*)</code>、<code>deg(V*)=43</code>；在 <code>K=Q(t*)</code> 上 <code>f(t*,V)=(V−R(t*))Q5</code>，Q5 不可约（mod (401,70) 见证）；R14 用同样 Hensel + 区间唯一化证 <code>s*=S(t*)</code>、<code>xA*=XA(t*)</code>、<code>m*=M(t*)</code>、<code>n*=N(t*)</code>、<code>λ*=Λ(t*)</code> 全在 K，且六坐标次数均 43、各生成域相等；R15 用精确结式展开六个 43 次极小多项式，<code>verify_minpolys.py</code> 验证精确消失且 mod 163 不可约；R11 三条非成员结论均被反例推翻。</li></ul>
+<h2>5 未闭合清单（与 PAPER §10 同一版）</h2>
+<ol><li>静态 ψ 窗口（已闭合）：精确窗口 κ∈[1+h*,5/3]，右端有理点 κ=5/3；F_s(5/3)=25/81（R12b 上界 + 精确对偶下界）；κ∈(5/3,2] 严格 F_s&lt;ψ（R12d 扰动解析证明）；R12c 的 1.66683–1.6685 等 STRICT 证书为冗余复核，不再有精确代数交叉缺口。</li><li>一般 κ 对偶：R12 [1.70,2.00] 与 R16 [5/3,1.70] 连续下界，R17 单先验一步覆盖 [5/3,2.00]（<code>F_s≥49/162</code>）并审计 R12 口径；R19 已给切换点严格括号与混合段 30 叶覆盖，并精确分解 89 类（混合活动集恒 18 条、942 条非活动严格为正），R12 的 18/9/6 活动数更正为浮点产物；h&gt;2/3 的 <code>L≥cψ</code> 与 R12d 的 <code>F_s&lt;ψ</code> 矛盾，已撤销；旧 <code>ivutil</code> 偶次幂缺陷已由 R20 修复并完成 R8–R12 重认证（审计缺口关闭）。</li><li>V_seq(2)（已闭合，R15）：六个 43 次极小多项式已显式展开、本原、精确消失且 mod 163 不可约；原 R11 的 <code>V*∉Q(s*)</code>、<code>xA*∉Q(t*)</code> 已被 R14 反例推翻，无需重证；xA 48 次二元因子仅作历史记录。</li><li>局部 gap：ε0=1/32 已证（R10）；R18 审计并更正 R12 路线 c 覆盖缺口，分段固定先验严格证明 ε0=1/28；1/25 及更大 ε0 需进一步扩展多世界/分段参数族；D 下界未闭合。</li><li>3 参顺序族参数空间 (mA,nB,w) 未区间认证；立方体外负根未隔离。</li></ol>
+<h2>6 复算命令</h2>
+<pre>$env:OMP_NUM_THREADS=4
+python static\certify_static.py
+python seq\certify_seq.py
+python close\round12\static_window\r12_tighten.py
+python close\round12\static_window\r12_tighten_16674.py 3000 16670/10000 3160/9547 67/28641 cert_r12_1670.json
+python close\round12\static_window\r12_h23_exact.py
+python close\round12\static_window\r12_static_end_exact.py
+python close\round12\static_dual_analytic\check_r12.py
+python close\round12\vseq_algebra\check_r12.py
+python close\round12\kstar_struct\check_r12_tight.py
+python close\round13\vseq_algebra\check_r13.py
+python close\round16\orbit_cover\orbit_cover.py
+python close\round17\check_r17.py
+python close\round18\check_r18.py
+python close\round19\check_r19.py
+python close\round12\static_window\r12_probe.py</pre>
+<p>（更多入口与落盘证书见 <code>REPRODUCE.md</code> §5；完整证明链见 <code>PAPER.md</code> §4–§7。）</p>
+<h2>7 文件</h2>
+<ul><li><code>PAPER.md</code>（主稿 v12）、<code>REPORT.md</code>、<code>REPRODUCE.md</code>、<code>MODEL.md</code>、<code>LITERATURE.md</code>、<code>CLOSED_FORM_STATIC.md</code>、<code>RESOURCE_POLICY.md</code></li><li><code>static/</code>、<code>seq/</code>、<code>switch/</code>；<code>close/minpoly/</code>、<code>close/stat_cert/</code>、<code>close/stat_cert3/</code>、<code>close/switch2/</code>、<code>close/static_dual/</code></li><li><code>close/round5/</code>–<code>close/round20/</code>（R5–R20 脚本、证书与各轮 RESULT.md；R14 与 R13 同置 <code>round13/vseq_algebra/</code>；R20 的旧库审计在 <code>round20/ivutil_audit/</code>；每轮顶层 <code>RESULT.md</code> 为汇总）</li></ul></body></html>

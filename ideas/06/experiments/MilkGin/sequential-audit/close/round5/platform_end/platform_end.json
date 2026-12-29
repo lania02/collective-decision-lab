@@ -1,0 +1,352 @@
+{
+ "model": "c=1/5, floor=3/5, actions {MAJ,J1,J2,J3}; F 单位 = V/c",
+ "h_star": {
+  "defining_poly": "2*h^3 - h^2 - 2/27 = 0",
+  "discriminant": "-8/9",
+  "n_real_roots": 1,
+  "h_star_dec": "0.6021479774529241",
+  "h_star_float": 0.6021479774529241,
+  "in_interval": "[3/5, 31/50]",
+  "g_psi_root": "gψ(h*)=0；gψ = 2/81 + h²/3 − 2h³/3 = −(1/3)(2h³−h²−2/27)"
+ },
+ "block1_orbit": {
+  "h_star": "0.6021479774529241",
+  "interval_h": "[1/2, h*]",
+  "interval_kappa": "[3/2, 1+h*]",
+  "sequential": {
+   "side": "sequential",
+   "n_pure_strategies": 6912,
+   "n_distinct_polys": 186,
+   "nonneg_on_1/2_to_3/5": true,
+   "nonneg_on_3/5_to_h_star": true,
+   "crossing_polys": [
+    {
+     "poly": [
+      "2/81",
+      "0",
+      "1/3",
+      "-2/3"
+     ],
+     "g(3/5)": "7/10125",
+     "g(h*_hi)": "-85271437/5062500000000",
+     "roots_in_(3/5,h*_hi)": 1,
+     "roots_in_(h*_hi,31/50)": 0,
+     "n_examples": 9,
+     "example": [
+      0,
+      0,
+      0,
+      [
+       "0",
+       "0",
+       "0",
+       "1"
+      ]
+     ],
+     "note": "gψ：h* 处取 0，[3/5,h*] 单调降非负"
+    }
+   ],
+   "post_h_star_roots": [
+    {
+     "poly": [
+      "7/81",
+      "5/27",
+      "-1/9",
+      "-2/3"
+     ],
+     "g(3/5)": "137/10125",
+     "g(h*_hi)": "61026338563/5062500000000",
+     "roots_in_(3/5,h*_hi)": 0,
+     "roots_in_(h*_hi,31/50)": 1,
+     "n_examples": 6,
+     "example": [
+      0,
+      1,
+      0,
+      [
+       "0",
+       "2",
+       "0",
+       "1"
+      ]
+     ],
+     "real_roots_float": [
+      0.6194978918627007
+     ]
+    }
+   ],
+   "failures": [],
+   "n_zero_gap_strategies": 27
+  },
+  "static": {
+   "side": "static",
+   "n_pure_strategies": 960,
+   "n_distinct_polys": 83,
+   "nonneg_on_1/2_to_3/5": true,
+   "nonneg_on_3/5_to_h_star": true,
+   "crossing_polys": [
+    {
+     "poly": [
+      "2/81",
+      "0",
+      "1/3",
+      "-2/3"
+     ],
+     "g(3/5)": "7/10125",
+     "g(h*_hi)": "-85271437/5062500000000",
+     "roots_in_(3/5,h*_hi)": 1,
+     "roots_in_(h*_hi,31/50)": 0,
+     "n_examples": 3,
+     "example": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1"
+      ]
+     ],
+     "note": "gψ：h* 处取 0，[3/5,h*] 单调降非负"
+    }
+   ],
+   "post_h_star_roots": [],
+   "failures": [],
+   "n_zero_gap_strategies": 6
+  },
+  "g_psi": {
+   "poly": [
+    "2/81",
+    "0",
+    "1/3",
+    "-2/3"
+   ],
+   "g(3/5)": "7/10125",
+   "derivative": "2h/3 − 2h² = 2h(1/3−h) < 0 on (1/3,1]",
+   "note": "gψ 在 [3/5,h*] 单调降，gψ(3/5)=7/10125>0、gψ(h*)=0，故 ≥0"
+  },
+  "conclusion": "两侧全部 gap ≥0 于 [1/2,h*]；存在 gap≡0 策略 ⇒ V_static=V_seq=c(2κ−3) 于 κ∈[3/2,1+h*]（上界 P2）。"
+ },
+ "block2_psi": {
+  "phi_formula": "max(0,2M−1) + (1/3)Σ r_i²(1−2r_i)",
+  "lemmas": {
+   "A_f_max": "f(x)≤1/27 on [0,1]，等号 x=1/3；f(1/3)=1/27",
+   "f_at_third": "1/27",
+   "B_g_derivative": "-2*x**2 + 2*x/3 + 2",
+   "g'(1/2)": "11/6",
+   "g'(1)": "2/3",
+   "g''<0_on_[1/2,1]": "2/3 - 4*x",
+   "g_increasing": true,
+   "C_M≤h": "两条非最大坐标约束 r_M+r_k−r_j≤h 与 r_M+r_j−r_k≤h 求和 ⟹ M≤h",
+   "h_star_gt_14/27": true,
+   "psi_h_star": "ψ(h*)=2h*−1≈0.204296 > 1/27"
+  },
+  "equality_points": [
+   {
+    "h": "3/5",
+    "Phi": "2032/10125",
+    "psi": "2032/10125",
+    "equal": true,
+    "direct_model": "2032/10125",
+    "direct_matches": true
+   },
+   {
+    "h": "6021/10000",
+    "Phi": "8270728958953/40500000000000",
+    "psi": "8270728958953/40500000000000",
+    "equal": true,
+    "direct_model": "8270728958953/40500000000000",
+    "direct_matches": true
+   },
+   {
+    "h": "61/100",
+    "Phi": "8804863/40500000",
+    "psi": "8804863/40500000",
+    "equal": true,
+    "direct_model": "8804863/40500000",
+    "direct_matches": true
+   },
+   {
+    "h": "5/8",
+    "Phi": "5021/20736",
+    "psi": "5021/20736",
+    "equal": true,
+    "direct_model": "5021/20736",
+    "direct_matches": true
+   },
+   {
+    "h": "1",
+    "Phi": "56/81",
+    "psi": "56/81",
+    "equal": true,
+    "direct_model": "56/81",
+    "direct_matches": true
+   }
+  ],
+  "psi_below_platform": [
+   {
+    "h": "603/1000",
+    "g_psi": "-11196629/40500000000",
+    "psi<platform": true
+   },
+   {
+    "h": "61/100",
+    "g_psi": "-105137/40500000",
+    "psi<platform": true
+   },
+   {
+    "h": "5/8",
+    "g_psi": "-163/20736",
+    "psi<platform": true
+   },
+   {
+    "h": "1",
+    "g_psi": "-25/81",
+    "psi<platform": true
+   }
+  ],
+  "numeric_sanity": {
+   "points": 78405,
+   "violations": 0,
+   "worst_G_float": 4.766024691358024e-06,
+   "note": "数值抽查（非证书）；解析证明见 lemma_checks。"
+  },
+  "conclusion": "∀h∈[h*,1]：sup_{r∈D(1+h)} Φ(r) = ψ(h)（上界解析证明，等号轨道点取到）；h>h* 时 ψ(h)<2h−1。"
+ },
+ "block3_window": {
+  "window_h": "[h*, 5/8]",
+  "window_kappa": "[1+h*, 13/8]",
+  "certified_interval_h": "[6021/10000, 5/8] (H_STAR_LO=0.6021 < h*=0.6021479774529241)",
+  "psi_poly": [
+   "-79/81",
+   "2",
+   "1/3",
+   "-2/3"
+  ],
+  "n_pure_strategies": 960,
+  "n_distinct_polys": 83,
+  "all_gap_nonneg": true,
+  "zero_gap_strategies": [
+   {
+    "poly": [
+     "0"
+    ],
+    "min_sign": 0,
+    "min": "0",
+    "min_float": 0.0,
+    "g(lo)": "0",
+    "g(hi)": "0",
+    "roots_in_window": 0,
+    "n_examples": 3,
+    "example": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1"
+     ]
+    ]
+   }
+  ],
+  "exceptions_gpsi": [
+   {
+    "poly": [
+     "-2/81",
+     "0",
+     "-1/3",
+     "2/3"
+    ],
+    "min_sign": -1,
+    "min": "-628958953/40500000000000",
+    "min_float": -1.5529850691358024e-05,
+    "g(lo)": "-628958953/40500000000000",
+    "g(hi)": "163/20736",
+    "roots_in_window": 1,
+    "n_examples": 6,
+    "example": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "note": "−gψ：h≥h* 时 ≥0（gψ 单调降、h* 处为 0）",
+    "g(h*_hi)": "85271437/5062500000000",
+    "roots_in_(h*_hi,5/8)": 0
+   }
+  ],
+  "worst_gap_normal": {
+   "poly": [
+    "1/27",
+    "5/27",
+    "-7/9",
+    "2/3"
+   ],
+   "min_sign": 1,
+   "min": "3/256",
+   "min_float": 0.01171875,
+   "g(lo)": "163227220349/13500000000000",
+   "g(hi)": "3/256",
+   "roots_in_window": 0,
+   "n_examples": 6,
+   "example": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "failures": [],
+  "note": "gap'_s=E_s−ψ；非负 ⟹ min_s E_s/c ≥ ψ(h)；ψ 类策略恒等 0 ⟹ min=ψ(h)。"
+ },
+ "kappa_p": {
+  "value_h": "0.6021479774529241",
+  "value_kappa": "1+h* = 1.6021479774529241",
+  "exact": true,
+  "lower_bound": "block1：κ∈[3/2,1+h*] 时 V_static=V_seq=c(2κ−3)（轨道先验下界 + P2 上界）",
+  "upper_bound": "block2：ψ 策略 sup=cψ(h)，h>h* 时 ψ(h)<2h−1 ⟹ V(κ)<c(2κ−3)，平台不能越过 1+h*",
+  "status": "[已证]"
+ },
+ "checks": {
+  "block1_seq_nonneg": true,
+  "block1_static_nonneg": true,
+  "block2_psi_ub": true,
+  "block3_window_nonneg": true
+ },
+ "table": [
+  {
+   "h": "1/2",
+   "kappa": "3/2",
+   "note": "平台起点（P2）"
+  },
+  {
+   "h": "0.6021479774529241",
+   "kappa": "1.6021479774529",
+   "note": "平台终点 κ_p=1+h*"
+  },
+  {
+   "h": "61/100",
+   "kappa": "1.61",
+   "note": "ψ<平台，平台已失效"
+  },
+  {
+   "h": "5/8",
+   "kappa": "13/8=1.625",
+   "note": "静态 ψ 窗口右端"
+  }
+ ]
+}

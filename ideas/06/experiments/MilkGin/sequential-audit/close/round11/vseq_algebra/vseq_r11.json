@@ -1,0 +1,161 @@
+{
+ "round": 11,
+ "kappa": 2,
+ "h": 1,
+ "c": "1/5",
+ "unit": "V_F = V_acc / c = 5*V_acc",
+ "kkt_hp": {
+  "xA": "0.0641943875173785029858924451024",
+  "t": "0.29283146582607599337251205789",
+  "s": "0.869317680158503693373797002923",
+  "m": "0.0366787370762257811943444288713",
+  "n": "0.598164007632105103838944977326",
+  "lam": "0.113370253134929579558858509178",
+  "V_acc": "0.0826226658548702000674873514187",
+  "V_F": "0.413113329274351000337436757093",
+  "residual_max": 7.677762936575541e-122
+ },
+ "strict": {
+  "K_over_QQt": {
+   "deg_V": 6,
+   "factors": [
+    [
+     6,
+     1
+    ]
+   ],
+   "has_linear_V_factor": false,
+   "verdict": "V*\u2209Q(t*)"
+  },
+  "Ls_over_QQs": {
+   "factors": [
+    {
+     "deg_V": 0,
+     "deg_s": 1,
+     "mult": 8
+    },
+    {
+     "deg_V": 0,
+     "deg_s": 1,
+     "mult": 1
+    },
+    {
+     "deg_V": 0,
+     "deg_s": 1,
+     "mult": 12
+    },
+    {
+     "deg_V": 0,
+     "deg_s": 1,
+     "mult": 12
+    },
+    {
+     "deg_V": 0,
+     "deg_s": 2,
+     "mult": 8
+    },
+    {
+     "deg_V": 0,
+     "deg_s": 9,
+     "mult": 1
+    },
+    {
+     "deg_V": 9,
+     "deg_s": 39,
+     "mult": 1
+    }
+   ],
+   "V_bearing": [
+    {
+     "deg_V": 9,
+     "deg_s": 39,
+     "mult": 1
+    }
+   ],
+   "has_linear_V_factor": false,
+   "verdict": "V*\u2209Q(s*)"
+  },
+  "g48_over_QQt": {
+   "factors": [
+    {
+     "deg_xA": 48,
+     "deg_t": 33,
+     "mult": 1
+    }
+   ],
+   "has_linear_xA_factor": false,
+   "verdict": "xA*\u2209Q(t*)"
+  }
+ },
+ "symbolic": {
+  "R1p": {
+   "deg_t": 9,
+   "deg_s": 6
+  },
+  "S": {
+   "deg_t": 12,
+   "deg_s": 8,
+   "deg_V": 1
+  },
+  "Ls": {
+   "deg_s": 97,
+   "deg_V": 9,
+   "bytes": 69069,
+   "time": 30.3
+  }
+ },
+ "baseline": {
+  "K_deg_t": 101,
+  "K_deg_V": 6,
+  "K_eval_hp": 3.068183415811079e-92,
+  "T163_deg_V": 258,
+  "T163_groups": [
+   43,
+   172
+  ],
+  "g48": {
+   "deg_xA": 48,
+   "deg_t": 33,
+   "bytes": 64530,
+   "resid_100digit": 2.3199144902516284e-105
+  }
+ },
+ "modp_dda": {
+  "t_side": {
+   "p": 163,
+   "ext_deg": 43,
+   "K_deg_V": 6,
+   "h1_deg": 2,
+   "time": 25.4
+  },
+  "s_side": {
+   "p": 163,
+   "ext_deg": 43,
+   "Ls_deg_V": 9,
+   "h1_deg": 1,
+   "time": 62.3
+  }
+ },
+ "degree_bounds": {
+  "Pt_degree": 43,
+  "Ps_degree": 43,
+  "K_min_V_deg_over_QQt": 6,
+  "tower_QtV_over_Qt": 6,
+  "upper_degree_V": 258,
+  "note": "Pt* \u4e0d\u53ef\u7ea6 43 \u6b21 \u21d2 [Q(t*):Q]=43\uff1bK \u5728 QQ(t)[V] \u65e0 V-\u7ebf\u6027\u56e0\u5b50\uff08\u6700\u5c0f V \u6b21\u6570 6\uff09\u21d2 V*\u2209Q(t*)\uff1b[Q(t*,V*):Q(t*)]\u22646\uff0c\u5854\u6b21\u6570\u4e0a\u754c 43\u00b76=258\uff1bdeg(V*)\u2264258\u3002",
+  "V_notin_Qt": true,
+  "V_notin_Qs": true
+ },
+ "algebraic_geometry": {
+  "intersection": "V*\u2209Q(t*) \u4e14 V*\u2209Q(s*)\uff0c\u6545 Q(t*)\u2229Q(V*)=Q\u3001Q(s*)\u2229Q(V*)=Q\uff0843 \u4e3a\u7d20\u6570\uff0c\u82e5\u76f8\u4ea4\u5219\u6b21\u6570 1 \u6216 43\uff1b\u7ebf\u6027\u56e0\u5b50\u5224\u636e\u5df2\u6392\u9664\uff09\u3002",
+  "T163_reuse": "T=Res_t(Pt,K) mod 163 \u6b21\u6570 258\uff0cSDF \u7ec4 43\uff08\u4e58\u79ef 86\uff09/172\uff08\u4e58\u79ef 172\uff09\uff0c\u6cbf\u7528 R10\u3002"
+ },
+ "failed_routes": [
+  "QQ Res_t(Pt,K)\uff1aR9/R10 \u8bb0\u5f55\u7206\u70b8\u8d85\u9608\u503c\uff0c\u672c\u8f6e\u672a\u5f3a\u884c\u8ba1\u7b97\uff1bK 44KB/deg_t101\u3002",
+  "m_V QQ \u6781\u5c0f\u591a\u9879\u5f0f\uff1a\u672a\u53d6\u5f97\uff1b\u5206\u652f\u5b9a\u4f4d\u7f3a V*\u2192F_p^{43} \u5269\u4f59\u6620\u5c04\uff0cCRT \u91cd\u6784\u672a\u542f\u52a8\u3002",
+  "xA \u5355\u53d8\u91cf\u5316\uff1aRes_t(Pt,g48) mod 163 \u63a2\u9488 >7min \u672a\u8fd4\u56de\uff08R10\uff09\uff1bQQ \u540c\u5411\u7ed3\u5f0f\u7206\u70b8\u3002",
+  "GF \u591a\u5143 gcd/\u7ed3\u5f0f\u94fe\uff1asympy GF(p) \u5e26\u989d\u5916\u53c2\u6570\u89e6\u53d1\u57df\u7edf\u4e00\u5f02\u5e38\uff08R10 \u8bb0\u5f55\uff09\u3002",
+  "\u6570\u503c PSLQ/LLL\uff1aR10 \u626b d=1..8 \u65e0\u65ad\u70b9\uff1b\u9ad8\u6b21\u6570\u5927\u7cfb\u6570\u8d85\u51fa 120 \u4f4d\u6839\u53ef\u8bc6\u522b\u8303\u56f4\uff08\u65c1\u8bc1\uff0c\u975e\u8bc1\u660e\uff09\u3002"
+ ],
+ "elapsed_s": 294.9
+}

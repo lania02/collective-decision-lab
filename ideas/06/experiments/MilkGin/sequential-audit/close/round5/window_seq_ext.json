@@ -1,0 +1,44 @@
+{
+ "window_h": "[h*, h_q]",
+ "h_q": 0.6352896152483166,
+ "certified_rational_interval": [
+  "602147/1000000",
+  "7941/12500"
+ ],
+ "n_pure_strategies": 6912,
+ "n_distinct_polys": 186,
+ "n_zero_gap_polys": 1,
+ "platform_multiples_handled_analytically": [
+  {
+   "poly": [
+    "-2/81",
+    "0",
+    "-1/3",
+    "2/3"
+   ],
+   "k": "1",
+   "n_examples": 27
+  }
+ ],
+ "tightest_nonzero_min": [
+  3.649106172839506e-06,
+  [
+   "5/81",
+   "5/27",
+   "-4/9",
+   "0"
+  ],
+  6
+ ],
+ "limiting_poly": [
+  "5/81",
+  "5/27",
+  "-4/9",
+  "0"
+ ],
+ "limiting_poly_value_at_LO": "244822163519/20250000000000",
+ "limiting_poly_value_at_HI": "5773/1582031250",
+ "failures": [],
+ "PASS": true,
+ "note": "186 个多项式中，在 [LO,HI] 上 min_on 为负的只有 PLAT 的正倍数（g1=(2h³−h²−2/27)/3，[h*,1] 增而非负，解析处理）；其余全部精确非负。LO<h*<h_q<HI ⟹ 结论覆盖 [h*,h_q]。"
+}

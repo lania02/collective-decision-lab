@@ -1,0 +1,68 @@
+{
+ "theorem": "静态 ψ 窗口右端精确为 κ=5/3（h=2/3）；对每个 κ∈(5/3,2]，F_s(κ)<ψ(κ-1)",
+ "endpoint_h": "2/3",
+ "endpoint_kappa": "5/3",
+ "value_at_endpoint_F": "25/81",
+ "value_at_endpoint_acc": "5/81",
+ "checks": [
+  {
+   "name": "g 上界恒等式 1/81-g(x)=(3x-1)^2(6x+1)/81",
+   "ok": true
+  },
+  {
+   "name": "φ'(x)=2/3+(2/3)(1-x)(3x+2) 且 (1-x)(3x+2)≥0 于 [0,1]",
+   "ok": true
+  },
+  {
+   "name": "φ(x)=2x-1+g(x)+2/81，φ(h)=ψ(h)",
+   "ok": true
+  },
+  {
+   "name": "f_D^MAJ=Σg(r_i)",
+   "ok": true
+  },
+  {
+   "name": "f_D^J0=2r0-1+Σg(r_i)",
+   "ok": true
+  },
+  {
+   "name": "f_D^J1=2r1-1+Σg(r_i)",
+   "ok": true
+  },
+  {
+   "name": "f_D^J2=2r2-1+Σg(r_i)",
+   "ok": true
+  },
+  {
+   "name": "Δ=Δ_MAJ=Δ_J0=Δ_J1=Δ_J2 且等于 (s-2)(2Σr_i²-s)",
+   "ok": true
+  },
+  {
+   "name": "f_D^J0(h,1/3,1/3)=ψ(h)",
+   "ok": true
+  },
+  {
+   "name": "Δ(h,1/3,1/3)=(h-4/3)(h-2/3)(2h+1/3)",
+   "ok": true
+  },
+  {
+   "name": "h∈(2/3,1] 时 Δ(h,1/3,1/3)<0（三因子符号：-,+,+）",
+   "ok": true
+  },
+  {
+   "name": "等号点可行性（h≥2/3>1/3）：约束 slack 为 2h-2/3, 0, 0",
+   "ok": true
+  },
+  {
+   "name": "MAJ 上界 1/27 < ψ(2/3)=25/81",
+   "ok": true
+  },
+  {
+   "name": "ψ 在 [2/3,1] 严格递增：ψ'(h)=2+2h/3-2h²=2/3+(2/3)(1-h)(3h+2)>0",
+   "ok": true
+  }
+ ],
+ "all_ok": true,
+ "proof_summary": "g≤1/81 唯一零点 1/3；f_D≤φ(r0)≤φ(h)=ψ(h)，等号仅 r*=(h,1/3,1/3)；对称混合计划 wp>0 给 f_D+wpΔ，Δ(r*)=(h-4/3)(h-2/3)(2h+1/3)<0；固定 h>2/3 取充分小 wp 即 sup_D f_plan<ψ(h)，故 F_s<ψ。",
+ "note": "无浮点、无 B&B；sympy 精确符号核验 + 紧集连续性论证（proof_summary）。"
+}
